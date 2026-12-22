@@ -22,8 +22,8 @@ class FeedService:
     def _cached(self, path: Path, key: str) -> dict:
         try:
             cached = json.loads(path.read_text(encoding="utf-8"))
-            validate_payload(key, cached["data"])
-            return {"data": cached["data"], "updated": int(cached["updated"])}
+            data = validate_payload(key, cached["data"])
+            return {"data": data, "updated": int(cached["updated"])}
         except FileNotFoundError:
             return {}
         except (OSError, ValueError, KeyError, TypeError):
@@ -42,10 +42,12 @@ class FeedService:
                 try:
                     payload = await self.fetch(key)
                     if payload:
-                        validate_payload(key, payload)
+                        payload = validate_payload(key, payload)
                         result = {"data": payload, "updated": int(now)}
                         tmp = path.with_suffix(".tmp")
-                        tmp.write_text(json.dumps(result, ensure_ascii=False), encoding="utf-8")
+                        tmp.write_text(
+                            json.dumps(result, ensure_ascii=False), encoding="utf-8"
+                        )
                         tmp.replace(path)
                         return result
                 except Exception as exc:

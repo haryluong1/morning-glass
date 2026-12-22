@@ -152,6 +152,19 @@ try {
     await click("Đã lưu");
     assert.equal(await p.locator("article").count(), 1);
     await fits();
+    await p.evaluate(() => {
+      const saved = JSON.parse(localStorage.getItem("saved"));
+      saved[0].title =
+        "Tin c&utilde; về ng&#432;&#7901;i d&ugrave;ng &lt;b&gt;";
+      localStorage.setItem("saved", JSON.stringify(saved));
+    });
+    await p.reload();
+    await click("Đã lưu");
+    assert.equal(
+      await p.locator("article h3").innerText(),
+      "Tin cũ về người dùng <b>",
+    );
+    assert.equal(await p.locator("article h3 b").count(), 0);
     assert.deepEqual(errors, []);
     console.log(width, "OK");
     await p.close();

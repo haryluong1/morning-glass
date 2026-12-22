@@ -20,6 +20,39 @@ def test_parsers():
     assert events(espn, "ufc")[0]["url"] == "https://www.espn.com/test"
 
 
+def test_news_decodes_rss_title_entities():
+    raw = b"""<rss version="2.0"><channel>
+    <item><title><![CDATA[Gi&aacute; v&agrave;ng &amp; USD - Thanh Ni&ecirc;n]]></title>
+    <link>https://example.com/a</link>
+    </item></channel></rss>"""
+    assert news(raw, "Thanh Niên")[0]["title"] == "Giá vàng & USD"
+
+
+def test_cached_news_decodes_legacy_titles(tmp_path):
+    old = {
+        "updated": int(time.time()),
+        "data": [
+            {
+                "title": "Ng&#432;&#7901;i d&ugrave;ng",
+                "source": "Thanh Ni&ecirc;n",
+                "summary": "",
+                "image": "",
+                "url": "https://example.com/a",
+                "date": 1,
+            }
+        ],
+    }
+    (tmp_path / "vn.json").write_text(json.dumps(old))
+
+    async def no_fetch(key):
+        raise AssertionError("Fresh cache should be reused")
+
+    result = asyncio.run(FeedService(tmp_path, no_fetch).get_feed("vn"))
+    assert result["updated"] == old["updated"]
+    assert result["data"][0]["title"] == "Người dùng"
+    assert result["data"][0]["source"] == "Thanh Niên"
+
+
 def test_one_fight_card():
     raw = b"""<div class="event-matchup">
     <div class="title">Flyweight MMA</div><table>

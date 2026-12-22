@@ -1,4 +1,13 @@
-from pydantic import BaseModel, ConfigDict, Field, TypeAdapter, model_validator
+from html import unescape
+
+from pydantic import (
+    BaseModel,
+    ConfigDict,
+    Field,
+    TypeAdapter,
+    field_validator,
+    model_validator,
+)
 
 
 class Bout(BaseModel):
@@ -18,6 +27,12 @@ class Article(Event):
     source: str
     summary: str
     image: str
+
+    @field_validator("title", "source")
+    @classmethod
+    def decode_rss_text(cls, text: str) -> str:
+        # Previously cached feeds may still contain publisher HTML entities.
+        return unescape(text)
 
 
 class ForecastModel(BaseModel):
@@ -80,6 +95,10 @@ _SPECIAL = {
 }
 
 
-def validate_payload(key: str, payload) -> None:
+def validate_payload(key: str, payload):
     # A malformed news item must not silently become a calendar event.
-    _SPECIAL.get(key, _ARTICLES).validate_python(payload)
+    if key in _SPECIAL:
+        _SPECIAL[key].validate_python(payload)
+        return payload
+    articles = _ARTICLES.validate_python(payload)
+    return [article.model_dump(exclude_unset=True) for article in articles]

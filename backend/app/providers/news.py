@@ -1,4 +1,5 @@
 import calendar
+from html import unescape
 from urllib.parse import urljoin, urlsplit
 
 import feedparser
@@ -50,11 +51,11 @@ def news(raw: bytes, default_source: str = "VnExpress") -> list[dict]:
         if not item.get("link", "").startswith("https://") or not item.get("title"):
             continue
         body = BeautifulSoup(item.get("summary", ""), "html.parser")
-        source = item.get("source", {}).get("title") or default_source
+        source = unescape(item.get("source", {}).get("title") or default_source)
         published = item.get("published_parsed")
         articles.append(
             {
-                "title": item.title.removesuffix(" - " + source),
+                "title": unescape(item.title).removesuffix(" - " + source),
                 "url": item.link,
                 "source": source,
                 "summary": ""

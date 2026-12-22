@@ -6,6 +6,21 @@ export type Library = {
   save: (rows: Story[]) => void;
   busy: boolean;
 };
+
+function savedTitle(title: string) {
+  // Saved items can predate server-side RSS decoding. Parse only the entity
+  // token, then let React render the result as text.
+  let decoder: HTMLTextAreaElement | undefined;
+  return title.replace(
+    /&(?:#[0-9]+|#x[0-9a-f]+|[a-z][a-z0-9]+);/gi,
+    (entity) => {
+      decoder ??= document.createElement("textarea");
+      decoder.innerHTML = entity;
+      return decoder.value;
+    },
+  );
+}
+
 export function StoryList({
   rows,
   library: { saved, save, busy },
@@ -38,7 +53,7 @@ export function StoryList({
                 {labels[x.topic]} · {x.source}{" "}
                 {x.date ? " · " + dateLabel(x.date) : ""}
               </small>
-              <h3>{x.title}</h3>
+              <h3>{showSaved ? savedTitle(x.title) : x.title}</h3>
               {x.summary && <p>{x.summary}</p>}
             </div>
           </a>
