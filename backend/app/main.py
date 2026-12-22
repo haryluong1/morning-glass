@@ -35,6 +35,12 @@ def create_app(data_dir: Path = DATA, *, start_scheduler: bool = True) -> FastAP
                 await asyncio.gather(task, return_exceptions=True)
 
     app = FastAPI(title="Morning Glass", version="1.0.0", lifespan=lifespan)
+
+    @app.get("/health", tags=["Operations"])
+    async def health() -> dict[str, str]:
+        # Respond after startup, without contacting external news providers.
+        return {"status": "ok"}
+
     app.state.notifications = notifications
     router = create_router(feeds, notifications)
     app.include_router(router, prefix="/api/v1")

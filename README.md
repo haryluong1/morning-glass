@@ -4,6 +4,8 @@ Bản tin cá nhân cho Hà Nội, viết bằng React, TypeScript và FastAPI. 
 
 ## Tài liệu dự án
 
+[Chạy Docker và triển khai Railway](docs/deployment.md) · [Dockerfile](Dockerfile) · [Biến môi trường](.env.example)
+
 Dev mới bắt đầu từ [hướng dẫn tiếp quản](docs/README.md). Các tài liệu chi tiết gồm [kiến trúc và cấu trúc mã](docs/architecture.md), [API và dữ liệu](docs/api-data.md), [bảo trì, kiểm thử và đánh giá rủi ro](docs/maintenance.md).
 
 ## Chạy trên máy

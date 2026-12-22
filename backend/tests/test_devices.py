@@ -17,6 +17,16 @@ DEVICE = {
 MORNING = datetime(2026, 12, 22, 6, tzinfo=VN)
 
 
+def test_health_after_startup(tmp_path):
+    app = create_app(tmp_path, start_scheduler=False)
+    with TestClient(app) as client:
+        response = client.get("/health")
+        assert response.status_code == 200
+        assert response.json() == {"status": "ok"}
+        assert (tmp_path / "devices.db").exists()
+        assert (tmp_path / "push.pem").exists()
+
+
 def test_migrate_legacy_database(tmp_path):
     path = tmp_path / "devices.db"
     with connect(path) as db:

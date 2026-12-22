@@ -5,6 +5,7 @@ Morning Glass là ứng dụng web cá nhân cho người đọc bản tin sáng
 | Việc cần làm | Bắt đầu ở đâu |
 | --- | --- |
 | Cài môi trường và chạy ứng dụng | [README gốc](../README.md#chạy-trên-máy) |
+| Build Docker, cấu hình volume và kiểm tra Railway | [Triển khai](deployment.md) |
 | Tìm file phụ trách một tính năng, hiểu luồng dữ liệu | [Kiến trúc và cấu trúc mã](architecture.md) |
 | Xem khóa nguồn tin, định dạng JSON, bảng SQLite và localStorage | [API và dữ liệu](api-data.md) |
 | Sửa lỗi, thêm nguồn, kiểm thử, lên kế hoạch tách mã | [Bảo trì và đánh giá khả năng bàn giao](maintenance.md) |

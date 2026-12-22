@@ -10,6 +10,7 @@ Các ví dụ JSON dưới đây là dữ liệu minh họa. Xem [routes.py](../
 
 | Phương thức | Đường dẫn | Kết quả |
 | --- | --- | --- |
+| GET | `/health` | Trả HTTP 200 và `{"status":"ok"}` sau khi ứng dụng đã khởi động, không gọi nguồn ngoài. |
 | GET | `/api/v1/feed/{key}` | JSON của một nguồn. Khóa ngoài danh sách trả 404. |
 | GET | `/api/v1/key` | Chuỗi JSON chứa khóa VAPID công khai ở dạng Base64 URL-safe, bỏ dấu đệm. |
 | POST | `/api/v1/device` | Tạo đăng ký hoặc cập nhật `info`, `alarm` theo `endpoint`. Trả JSON `true`. |
