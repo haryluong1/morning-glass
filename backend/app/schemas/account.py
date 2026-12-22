@@ -1,9 +1,10 @@
 from datetime import date
-from typing import Literal
+from typing import Annotated, Literal
 from uuid import UUID
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
 Topic = Literal["vn", "world", "tech", "fight", "sport", "fun", "gold"]
+FighterId = Annotated[str, Field(pattern=r"^[a-z0-9-]+$", max_length=64)]
 
 
 class Preferences(BaseModel):
@@ -13,6 +14,7 @@ class Preferences(BaseModel):
     home: int | None = Field(None, ge=0, le=23)
     rate: Literal[0.8, 1, 1.25, 1.5] | None = None
     topics: list[Topic] | None = Field(None, min_length=1, max_length=7)
+    followed: list[FighterId] | None = Field(None, max_length=16)
 
 
 class Story(BaseModel):

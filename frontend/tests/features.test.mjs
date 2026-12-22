@@ -3,7 +3,14 @@ import assert from "node:assert/strict";
 import { collect, selectBrief } from "../src/features/news/brief.ts";
 import { topics } from "../src/types/feeds.ts";
 import { outfit } from "../src/features/weather/outfit.ts";
-import { matchesFight, schedule } from "../src/features/fighting/events.ts";
+import {
+  eventBouts,
+  matchesFight,
+  mentionsFighter,
+  pickFight,
+  schedule,
+  watchFighters,
+} from "../src/features/fighting/events.ts";
 import { localDate } from "../src/utils/date.ts";
 import { buildScript } from "../src/features/radio/script.ts";
 
@@ -68,4 +75,29 @@ test("calendar and upcoming events at Vietnam midnight", () => {
   );
   assert.equal(past[0].date, ts - 1);
   assert.equal(future[0].date, ts + 1);
+});
+
+test("featured fight prefers a followed fighter's published matchup", () => {
+  const an = watchFighters.find((fighter) => fighter.id === "ho-tuan-an");
+  const event = {
+    title: "ONE SAMURAI 7",
+    date: 1,
+    url: "https://www.onefc.com/events/demo/",
+  };
+  const ufc = {
+    title: "UFC Fight Night: Silva vs. Smith",
+    date: 2,
+    url: "https://www.espn.com/mma/",
+  };
+  const one = {
+    ...event,
+    date: 3,
+    bouts: [{ left: "An Tuan Ho", right: "Taiki Naito", category: "MMA" }],
+  };
+  assert.equal(mentionsFighter("Ho Tuan An thi đấu", an), true);
+  assert.equal(mentionsFighter("An Tuan Hung thi đấu", an), false);
+  assert.equal(eventBouts(ufc)[0].left, "Silva");
+  assert.deepEqual(pickFight([event], []), { event });
+  assert.equal(pickFight([event, ufc, one], []).event, ufc);
+  assert.equal(pickFight([event, ufc, one], [an]).fighter, an);
 });

@@ -1,10 +1,17 @@
 from pydantic import BaseModel, ConfigDict, Field, TypeAdapter, model_validator
 
 
+class Bout(BaseModel):
+    left: str
+    right: str
+    category: str = ""
+
+
 class Event(BaseModel):
     title: str
     url: str = Field(pattern=r"^https://")
     date: int
+    bouts: list[Bout] | None = None
 
 
 class Article(Event):

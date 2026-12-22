@@ -1,0 +1,21 @@
+[
+  { "id": "ho-tuan-an", "name": "Hồ Tuấn An", "aliases": ["An Tuan Ho"] },
+  { "id": "do-viet-anh", "name": "Đỗ Việt Anh", "aliases": ["Viet Anh Do"] },
+  {
+    "id": "nguyen-tran-duy-nhat",
+    "name": "Nguyễn Trần Duy Nhất",
+    "aliases": ["Nguyen Tran Duy Nhat"]
+  },
+  {
+    "id": "martin-nguyen",
+    "name": "Martin Nguyễn",
+    "aliases": ["Martin Nguyen"]
+  },
+  { "id": "islam-makhachev", "name": "Islam Makhachev", "aliases": [] },
+  { "id": "ilia-topuria", "name": "Ilia Topuria", "aliases": [] },
+  {
+    "id": "valentina-shevchenko",
+    "name": "Valentina Shevchenko",
+    "aliases": []
+  }
+]

@@ -26,6 +26,7 @@ Frontend gọi `/api/v1`. PWA cũ có thể tiếp tục dùng `/api/feed/{key}`
 | `air` | Open-Meteo Air Quality | Đối tượng có `current.time`, `us_aqi` và `pm2_5` trong `current` |
 | `vn`, `world`, `tech`, `sport`, `fun` | RSS VnExpress, sau đó Thanh Niên khi nguồn chính thiếu ảnh hoặc không trả tin, rồi Google News nếu cả hai thiếu tin | Mảng tin theo chuyên mục |
 | `fight`, `young`, `gold` | RSS Google News tiếng Việt | Mảng tin theo truy vấn |
+| `fighter-<id>` | RSS Google News theo tên võ sĩ trong danh mục dùng chung | Mảng tin riêng tải khi theo dõi |
 | `one` | Trang sự kiện ONE | Mảng sự kiện, có mốc thời gian |
 | `ufc` | Bảng lịch MMA ESPN | Mảng sự kiện UFC, chỉ có ngày từ nguồn |
 
@@ -98,7 +99,7 @@ Bảng dưới mô tả hồ sơ khách. Các khóa âm thanh và đồng bộ �
 
 | Khóa localStorage | Giá trị JSON | Vòng đời |
 | --- | --- | --- |
-| `settings` | `name`, `model`, `count`, `alarm`, `home`, `topics`, `enabled`, `rate` | Khởi tạo từ `initial`, cập nhật khi lưu cài đặt |
+| `settings` | `name`, `model`, `count`, `alarm`, `home`, `topics`, `followed`, `enabled`, `rate` | Khởi tạo từ `initial`, cập nhật khi lưu cài đặt |
 | `saved` | Mảng `Story` đã gắn `topic` | Thêm hoặc bỏ theo URL |
 | `training` | Mảng ngày dạng `YYYY-MM-DD` | Đánh dấu hoặc bỏ đánh dấu ngày hiện tại |
 

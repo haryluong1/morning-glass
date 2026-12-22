@@ -61,6 +61,24 @@ try {
     await click("Đã lưu");
     assert.equal(await p.locator("article").count(), 1);
     await click("Võ thuật");
+    await p.route("**/api/v1/feed/fighter-ho-tuan-an", (route) =>
+      route.fulfill({
+        json: {
+          data: [
+            {
+              title: "Hồ Tuấn An tập trung cho sự kiện mới",
+              url: "https://example.org/an",
+              source: "Tin thử nghiệm",
+              date: Math.floor(Date.now() / 1000),
+            },
+          ],
+        },
+      }),
+    );
+    await click("Theo dõi Hồ Tuấn An");
+    await p
+      .getByText("Hồ Tuấn An tập trung cho sự kiện mới")
+      .waitFor({ timeout: 3000 });
     await click("Hồ Tuấn An");
     await fits();
     await p.evaluate(async () => {
@@ -85,6 +103,18 @@ try {
     await greeting.waitFor({ timeout: 5000 });
     await p.getByText("3 tin nổi bật").waitFor({ timeout: 10000 });
     assert.equal(await p.locator("article").count(), 3);
+    await click("Võ thuật");
+    assert.equal(
+      await p
+        .getByRole("button", { name: "Theo dõi Hồ Tuấn An", exact: true })
+        .getAttribute("aria-pressed"),
+      "true",
+    );
+    await click("Theo dõi Hồ Tuấn An");
+    await p
+      .getByText("Chọn võ sĩ để xem tin gần nhất và lịch đấu của họ.")
+      .waitFor({ timeout: 3000 });
+    await click("Hôm nay");
     await click("Ghi nhận buổi tập");
     await click("Đã tập hôm nay");
     await fits();

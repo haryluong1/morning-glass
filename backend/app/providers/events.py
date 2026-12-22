@@ -39,6 +39,27 @@ def ufc_events(page: BeautifulSoup):
         }
 
 
+def one_bouts(raw: bytes) -> list[dict]:
+    page = BeautifulSoup(raw, "html.parser", from_encoding="utf-8")
+    bouts = []
+    for card in page.select(".event-matchup"):
+        names = [
+            link.get_text(" ", strip=True)
+            for link in card.select('.vs a[href*="/athletes/"]')
+        ]
+        if len(names) != 2 or not all(names):
+            continue
+        category = card.select_one(".title")
+        bouts.append(
+            {
+                "left": names[0],
+                "right": names[1],
+                "category": category.get_text(" ", strip=True) if category else "",
+            }
+        )
+    return bouts
+
+
 def events(raw: bytes, key: str) -> list[dict]:
     page = BeautifulSoup(raw, "html.parser", from_encoding="utf-8")
     rows = one_events(page) if key == "one" else ufc_events(page)

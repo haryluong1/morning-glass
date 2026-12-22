@@ -2,7 +2,7 @@ import asyncio
 import json
 import time
 
-from backend.app.providers.events import events
+from backend.app.providers.events import events, one_bouts
 from backend.app.providers.news import news
 from backend.app.services.feeds import FeedService
 
@@ -18,6 +18,18 @@ def test_parsers():
     espn = b"""<title>MMA 2026</title><table><tr><td>Dec 12</td>
     <td><a href="/test">UFC</a></td></tr></table>"""
     assert events(espn, "ufc")[0]["url"] == "https://www.espn.com/test"
+
+
+def test_one_fight_card():
+    raw = b"""<div class="event-matchup">
+    <div class="title">Flyweight MMA</div><table>
+    <tr class="vs"><td><a href="/athletes/an/">An Tuan Ho</a></td>
+    <td>VS</td><td><a href="/athletes/naito/">Taiki Naito</a></td></tr>
+    </table></div>
+    <div class="event-matchup"><div class="title">Unannounced</div></div>"""
+    assert one_bouts(raw) == [
+        {"left": "An Tuan Ho", "right": "Taiki Naito", "category": "Flyweight MMA"},
+    ]
 
 
 def test_rss_thumbnails():

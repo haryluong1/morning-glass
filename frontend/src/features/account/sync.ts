@@ -1,7 +1,14 @@
 import { initial, type Settings } from "../../config/settings.ts";
 import type { Story } from "../../types/feeds";
-export function preferences({ name, count, topics, rate, home }: Settings) {
-  return { name, count, topics, rate, home };
+export function preferences({
+  name,
+  count,
+  topics,
+  rate,
+  home,
+  followed,
+}: Settings) {
+  return { name, count, topics, rate, home, followed };
 }
 export function device({ alarm, enabled, model }: Settings) {
   return { alarm, enabled, model };

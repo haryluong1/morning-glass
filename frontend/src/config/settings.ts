@@ -6,6 +6,7 @@ export const initial = {
   alarm: "06:00",
   home: 19,
   topics,
+  followed: [] as string[],
   enabled: false,
   rate: 1,
 };

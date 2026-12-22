@@ -54,4 +54,15 @@ for key, query in {
     "fight": 'UFC OR "ONE Championship" OR "Muay Thái" OR "LION Championship"',
     "gold": '"giá vàng" SJC',
 }.items():
-    URLS[key] = f"https://news.google.com/rss/search?q={quote(query)}&hl=vi&gl=VN&ceid=VN:vi"
+    URLS[key] = (
+        f"https://news.google.com/rss/search?q={quote(query)}&hl=vi&gl=VN&ceid=VN:vi"
+    )
+
+for fighter in json.loads(
+    (ROOT / "shared/watch-fighters.json").read_text(encoding="utf-8")
+):
+    names = " OR ".join(f'"{name}"' for name in (fighter["name"], *fighter["aliases"]))
+    query = f"({names})"
+    URLS["fighter-" + fighter["id"]] = (
+        f"https://news.google.com/rss/search?q={quote(query)}&hl=vi&gl=VN&ceid=VN:vi"
+    )

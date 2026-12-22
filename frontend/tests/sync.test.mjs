@@ -41,6 +41,14 @@ test("Device preferences stay local", () => {
     count: 2,
   });
 });
+test("Fighter follows are synced preferences", () => {
+  const followed = ["ho-tuan-an"];
+  assert.deepEqual(changed(initial, { ...initial, followed }), { followed });
+  assert.deepEqual(
+    settingsFor({ ...empty, settings: { followed } }, initial).followed,
+    followed,
+  );
+});
 test("Each recording has a source, redistribution credit and local audio", () => {
   assert.equal(new Set(catalog.map((t) => t.id)).size, 12);
   for (const t of catalog) {

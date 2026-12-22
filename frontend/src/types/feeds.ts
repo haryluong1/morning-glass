@@ -18,7 +18,8 @@ export type Article = {
   summary: string;
 };
 export type Story = Article & { topic: Topic };
-export type EventItem = Pick<Story, "title" | "url" | "date">;
+export type Bout = { left: string; right: string; category: string };
+export type EventItem = Pick<Story, "title" | "url" | "date"> & { bouts?: Bout[] };
 export type Weather = {
   current: {
     time: string;
