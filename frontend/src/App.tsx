@@ -22,7 +22,7 @@ export function App() {
   const [message, msg] = useState("");
   const [cfg, setCfg] = useStored("settings", initial);
   const [saved, save] = useStored<Story[]>("saved", []);
-  const { feeds, busy, stale, refresh } = useFeeds();
+  const { feeds, busy, staleNames, refresh } = useFeeds();
   const now = useClock();
   const data = useDashboard(feeds, cfg, now);
   const player = useRadio(cfg, msg);
@@ -57,10 +57,12 @@ export function App() {
       ) : (
         <h1 className="heading">{navigation[page].label}</h1>
       )}
-      {stale && (
+      {staleNames.length > 0 && (
         <div className="notice">
-          Một số nguồn chưa cập nhật. Kiểm tra ngày của từng mục.
-          <button onClick={refresh}>Thử lại</button>
+          <span>Chưa cập nhật được các mục {staleNames.join(", ")}.</span>
+          <button disabled={busy} onClick={refresh}>
+            Thử lại
+          </button>
         </div>
       )}
       {page === "home" && (

@@ -1,11 +1,14 @@
 import asyncio
 import json
+import logging
 
 import httpx
 
 from .events import events
 from .news import news
-from .sources import URLS
+from .sources import FALLBACK_URLS, URLS
+
+logger = logging.getLogger(__name__)
 
 
 def parse(raw: bytes, key: str):
@@ -13,11 +16,32 @@ def parse(raw: bytes, key: str):
         return events(raw, key)
     if key in ("weather", "air"):
         return json.loads(raw)
-    return news(raw)
+    return news(raw, "Google News")
+
+
+async def fetch_category(client: httpx.AsyncClient, key: str) -> list[dict]:
+    try:
+        response = await client.get(URLS[key], timeout=6)
+        response.raise_for_status()
+        items = await asyncio.to_thread(news, response.content)
+        if items:
+            return items
+        reason = "empty feed"
+    except httpx.HTTPStatusError as exc:
+        reason = f"HTTP {exc.response.status_code}"
+    except (httpx.RequestError, ValueError) as exc:
+        reason = type(exc).__name__
+
+    logger.warning("VnExpress %s: %s. Trying Google News", key, reason)
+    response = await client.get(FALLBACK_URLS[key])
+    response.raise_for_status()
+    return await asyncio.to_thread(news, response.content, "Google News")
 
 
 async def fetch_feed(key: str):
     async with httpx.AsyncClient(timeout=12, follow_redirects=True) as client:
+        if key in FALLBACK_URLS:
+            return await fetch_category(client, key)
         response = await client.get(URLS[key])
         response.raise_for_status()
     return await asyncio.to_thread(parse, response.content, key)

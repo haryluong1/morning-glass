@@ -26,6 +26,17 @@ for key, slug in {
 }.items():
     URLS[key] = f"https://vnexpress.net/rss/{slug}.rss"
 
+FALLBACK_URLS = {
+    key: f"https://news.google.com/rss/headlines/section/topic/{topic}?hl=vi&gl=VN&ceid=VN:vi"
+    for key, topic in {
+        "vn": "NATION",
+        "world": "WORLD",
+        "tech": "TECHNOLOGY",
+        "sport": "SPORTS",
+        "fun": "ENTERTAINMENT",
+    }.items()
+}
+
 for key, query in {
     "young": " OR ".join(f'"{name}"' for name in FIGHTERS) + " MMA",
     "fight": 'UFC OR "ONE Championship" OR "Muay Thái" OR "LION Championship"',

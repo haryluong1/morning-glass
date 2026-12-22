@@ -24,7 +24,7 @@ Frontend gọi `/api/v1`. PWA cũ có thể tiếp tục dùng `/api/feed/{key}`
 | --- | --- | --- |
 | `weather` | Open-Meteo Forecast, Hà Nội | Đối tượng có `current`, `hourly` với dự báo hai ngày |
 | `air` | Open-Meteo Air Quality | Đối tượng có `current.time`, `us_aqi` và `pm2_5` trong `current` |
-| `vn`, `world`, `tech`, `sport`, `fun` | RSS VnExpress | Mảng tin theo chuyên mục |
+| `vn`, `world`, `tech`, `sport`, `fun` | RSS VnExpress, dự phòng bằng Google News tiếng Việt | Mảng tin theo chuyên mục |
 | `fight`, `young`, `gold` | RSS Google News tiếng Việt | Mảng tin theo truy vấn |
 | `one` | Trang sự kiện ONE | Mảng sự kiện, có mốc thời gian |
 | `ufc` | Bảng lịch MMA ESPN | Mảng sự kiện UFC, chỉ có ngày từ nguồn |

@@ -4,7 +4,7 @@ import feedparser
 from bs4 import BeautifulSoup
 
 
-def news(raw: bytes) -> list[dict]:
+def news(raw: bytes, default_source: str = "VnExpress") -> list[dict]:
     articles = []
     for item in feedparser.parse(raw).entries[:25]:
         if not item.get("link", "").startswith("https://") or not item.get("title"):
@@ -12,7 +12,7 @@ def news(raw: bytes) -> list[dict]:
         body = BeautifulSoup(item.get("summary", ""), "html.parser")
         image = body.find("img")
         src = image.get("src", "") if image else ""
-        source = item.get("source", {}).get("title", "VnExpress")
+        source = item.get("source", {}).get("title") or default_source
         published = item.get("published_parsed")
         articles.append({
             "title": item.title.removesuffix(" - " + source),

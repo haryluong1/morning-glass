@@ -1,15 +1,16 @@
 import { useCallback, useEffect, useRef, useState } from "react";
-import { topics, type Feeds } from "../types/feeds";
+import { labels, type Feeds } from "../types/feeds";
 import { api } from "../services/api";
 
-const keys: (keyof Feeds)[] = [
-  ...topics,
-  "young",
-  "weather",
-  "air",
-  "one",
-  "ufc",
-];
+const feedNames: Record<keyof Feeds, string> = {
+  ...labels,
+  young: "Tài năng Việt",
+  weather: "Thời tiết",
+  air: "Chất lượng không khí",
+  one: "ONE",
+  ufc: "UFC",
+};
+const keys = Object.keys(feedNames) as (keyof Feeds)[];
 export function useFeeds() {
   const [feeds, setFeeds] = useState<Feeds>({});
   const [busy, setBusy] = useState(true);
@@ -58,6 +59,8 @@ export function useFeeds() {
     feeds,
     busy,
     refresh,
-    stale: Object.values(feeds).some((v) => v?.stale),
+    staleNames: keys
+      .filter((key) => feeds[key]?.stale)
+      .map((key) => feedNames[key]),
   };
 }

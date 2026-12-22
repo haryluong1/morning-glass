@@ -54,3 +54,49 @@ def test_simultaneous_requests_share_cache(tmp_path):
         assert calls == ["one"]
 
     asyncio.run(check())
+
+
+def test_category_fallback(tmp_path):
+    import httpx
+
+    from backend.app.providers.feeds import fetch_category
+    from backend.app.providers.sources import FALLBACK_URLS, URLS
+
+    async def check(mode, key):
+        calls = []
+
+        def respond(request):
+            calls.append(str(request.url))
+            if str(request.url) == URLS[key]:
+                if mode == "timeout":
+                    raise httpx.ReadTimeout("Timeout", request=request)
+                if mode == "empty":
+                    return httpx.Response(200, text="<html>no RSS</html>")
+                if mode != "primary":
+                    return httpx.Response(403)
+            elif mode == "both_failed":
+                return httpx.Response(503)
+            return httpx.Response(200, content=b"""<rss version="2.0"><channel><item>
+                <title>Headline</title><link>https://example.org/news</link>
+                </item></channel></rss>""")
+
+        async with httpx.AsyncClient(transport=httpx.MockTransport(respond)) as client:
+            async def fetch(k):
+                return await fetch_category(client, k)
+
+            service = FeedService(tmp_path, fetch)
+            result = await service.get_feed(key)
+            expected = [URLS[key]]
+            if mode != "primary":
+                expected.append(FALLBACK_URLS[key])
+            assert calls == expected
+            if mode == "both_failed":
+                assert result == {"stale": True}
+            else:
+                source = "VnExpress" if mode == "primary" else "Google News"
+                assert result["data"][0]["source"] == source
+                assert not result.get("stale")
+
+    for mode, key in zip(("primary", "timeout", "empty", "blocked", "both_failed"),
+                         ("vn", "tech", "sport", "world", "fun"), strict=True):
+        asyncio.run(check(mode, key))
