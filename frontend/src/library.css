@@ -1,0 +1,234 @@
+.account {
+  margin-bottom: 18px;
+  overflow-wrap: anywhere;
+}
+.account p {
+  margin: 8px 0;
+}
+.account-sync {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+dialog.account {
+  margin: auto;
+  max-width: min(92%, 480px);
+  color: var(--ink);
+  background: #f7fbfff5;
+}
+dialog.account::backdrop {
+  background: #11284366;
+  backdrop-filter: blur(6px);
+}
+.studio {
+  display: grid;
+  gap: 18px;
+  grid-template-columns: minmax(310px, 2fr) 3fr;
+  align-items: start;
+}
+.deck {
+  text-align: center;
+}
+.deck h2,
+.controls {
+  justify-content: center;
+}
+.deck h2 {
+  margin: 6px 0;
+}
+.deck p {
+  margin-bottom: 20px;
+}
+.cover {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 44px;
+  aspect-ratio: 1;
+  border-radius: 30%;
+  box-shadow: inset 0 1px 2px #fffe;
+  color: #fff;
+}
+.tone0 {
+  background:
+    radial-gradient(circle at 25% 80%, #ffbd99, transparent 50%),
+    linear-gradient(135deg, #613791, #cd98d6);
+}
+.tone1 {
+  background: linear-gradient(150deg, #a5daeb, #385481);
+}
+.tone2 {
+  background: linear-gradient(125deg, #efb260, #883b37);
+}
+.tone3 {
+  background: linear-gradient(150deg, #a7cf8f, #26746d);
+}
+.tone4 {
+  background: linear-gradient(150deg, #df8c9b, #633f77);
+}
+.deck > .cover {
+  width: min(62%, 210px);
+  margin: 4px auto 23px;
+  border-radius: 23%;
+  position: relative;
+  box-shadow: 0 10px 26px #22355933;
+}
+.deck > .cover:before {
+  content: "";
+  position: absolute;
+  inset: 9%;
+  border-radius: 50%;
+  background: repeating-radial-gradient(#ffffff25 0 1px, transparent 2px 5px);
+  border: var(--edge);
+}
+.deck > .cover svg {
+  width: 34%;
+  height: 34%;
+  stroke-width: 1.3;
+}
+.studio a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.studio input[type="range"] {
+  accent-color: var(--ink);
+  flex: 1;
+  min-width: 0;
+  max-width: none;
+  padding: 0;
+  cursor: pointer;
+}
+.controls,
+.mini,
+.track {
+  display: flex;
+  align-items: center;
+}
+.controls {
+  gap: 5px;
+  margin-block: 14px;
+}
+.controls button {
+  padding: 9px;
+}
+.controls button[aria-pressed="true"] {
+  background: white;
+  color: #13666d;
+}
+.controls .primary {
+  width: 51px;
+  height: 51px;
+}
+.track {
+  padding: 7px 0;
+  border-top: 1px solid #1538591a;
+}
+.track button:first-child,
+.mini button:first-child {
+  flex: 1;
+  min-width: 0;
+  justify-content: start;
+  text-align: left;
+  padding: 8px;
+}
+.track button span:nth-child(2) {
+  flex: 1;
+  overflow-wrap: anywhere;
+}
+.track small {
+  display: block;
+  font-size: 12px;
+}
+.track button[aria-pressed="true"] {
+  color: #b63156;
+}
+.track .selected {
+  background: #ffffffa6;
+  border-radius: 20px;
+}
+.collection > small {
+  display: block;
+  margin-top: 20px;
+}
+.mini {
+  margin: 16px auto 0;
+  padding: 4px 10px;
+  gap: 7px;
+  max-width: 510px;
+}
+.mini span:last-child {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.mini .cover {
+  width: 34px;
+}
+@media (min-width: 831px) and (max-width: 1150px) {
+  nav button {
+    padding: 9px 7px;
+    gap: 3px;
+  }
+  .brand {
+    font-size: 16px;
+    gap: 5px;
+  }
+  .tools {
+    gap: 4px;
+  }
+}
+@media (min-width: 831px) and (max-width: 995px) {
+  nav button {
+    flex-direction: column;
+    font-size: 11px;
+    padding: 7px 9px;
+  }
+  .tools .round {
+    width: 36px;
+    height: 36px;
+  }
+}
+@media (max-width: 830px) {
+  .studio {
+    grid-template-columns: 1fr;
+  }
+  .deck > .cover {
+    width: 120px;
+    margin-bottom: 14px;
+  }
+  nav {
+    gap: 0;
+  }
+  nav button {
+    white-space: nowrap;
+    font-size: clamp(9px, 2.65vw, 11px);
+    padding-inline: 1px;
+  }
+}
+@media (max-width: 480px) {
+  .brand {
+    gap: 4px;
+    font-size: 16px;
+    padding-right: 0;
+  }
+  .brand svg {
+    width: 24px;
+  }
+  .tools .round {
+    width: 34px;
+    height: 34px;
+  }
+  .track button {
+    padding: 6px;
+    gap: 6px;
+    font-size: 13px;
+  }
+  .track .cover {
+    width: 32px;
+  }
+  .controls {
+    gap: 1px;
+  }
+  .controls button {
+    padding: 7px;
+  }
+}

@@ -2,26 +2,28 @@ import { useState } from "react";
 import { Square, RefreshCw } from "lucide-react";
 import { Header, navigation, type Page } from "./components/Header";
 import { Greeting } from "./components/Greeting";
-import { initial } from "./config/settings";
 import { useRadio } from "./features/radio/useRadio";
 import { useNotifications } from "./features/notification/useNotifications";
 import { useFeeds } from "./hooks/useFeeds";
 import { useClock } from "./hooks/useClock";
-import { useStored } from "./hooks/useStored";
 import { useDashboard } from "./hooks/useDashboard";
 import { HomePage } from "./pages/HomePage";
 import { NewsPage } from "./pages/NewsPage";
 import { FightingPage } from "./pages/FightingPage";
 import { SavedPage } from "./pages/SavedPage";
 import { SettingsPage } from "./pages/SettingsPage";
-import type { Story } from "./types/feeds";
+import { AccountCard, useAccount } from "./features/account/Account";
+import { MusicPage, MiniPlayer } from "./features/music/MusicPage";
 
 export function App() {
   const [page, setPage] = useState<Page>("home");
   const [filter, setFilter] = useState("");
-  const [message, msg] = useState("");
-  const [cfg, setCfg] = useStored("settings", initial);
-  const [saved, save] = useStored<Story[]>("saved", []);
+  const [message, msg] = useState(
+    location.search.includes("login=error")
+      ? "Đăng nhập Google chưa thành công. Vui lòng thử lại."
+      : "",
+  );
+  const { user, cfg, setCfg, saved, save, refresh: sync } = useAccount();
   const { feeds, busy, staleNames, refresh } = useFeeds();
   const now = useClock();
   const data = useDashboard(feeds, cfg, now);
@@ -40,6 +42,9 @@ export function App() {
   return (
     <div className="wrap">
       <Header page={page} go={go} enabled={cfg.enabled} player={player} />
+      {player.started && page !== "music" && (
+        <MiniPlayer p={player} open={() => go("music")} />
+      )}
       {message && (
         <div className="notice" role="status">
           {message}
@@ -60,7 +65,13 @@ export function App() {
       {staleNames.length > 0 && (
         <div className="notice">
           <span>Chưa cập nhật được các mục {staleNames.join(", ")}.</span>
-          <button disabled={busy} onClick={refresh}>
+          <button
+            disabled={busy}
+            onClick={() => {
+              void refresh();
+              void sync();
+            }}
+          >
             Thử lại
           </button>
         </div>
@@ -84,12 +95,22 @@ export function App() {
           library={library}
         />
       )}
+      {page === "music" && <MusicPage p={player} />}
       {page === "saved" && <SavedPage library={library} />}
       {page === "settings" && (
-        <SettingsPage cfg={cfg} setCfg={setCfg} msg={msg} />
+        <>
+          <AccountCard onContinue={() => go("home")} />
+          <SettingsPage cfg={cfg} setCfg={setCfg} msg={msg} showName={!!user} />
+        </>
       )}
       <footer>
-        <button onClick={refresh} disabled={busy}>
+        <button
+          onClick={() => {
+            void refresh();
+            void sync();
+          }}
+          disabled={busy}
+        >
           <RefreshCw size={15} />
           {busy ? "Đang cập nhật" : "Làm mới"}
         </button>{" "}

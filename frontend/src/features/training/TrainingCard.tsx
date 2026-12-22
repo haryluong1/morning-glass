@@ -1,7 +1,7 @@
 import { Dumbbell, Check } from "lucide-react";
-import { useStored } from "../../hooks/useStored";
+import { useAccount } from "../account/Account";
 export function TrainingCard({ day }: { day: string }) {
-  const [log, record] = useStored<string[]>("training", []);
+  const { log, record } = useAccount();
   const done = log.includes(day);
   return (
     <section className="glass">

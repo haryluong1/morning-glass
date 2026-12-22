@@ -28,8 +28,16 @@ try {
         String(width),
       );
     await fits();
-    await click("Coffee Jazz");
-    await click("Coffee Jazz");
+    const background = p
+      .getByRole("button", {
+        name: /^(Coffee Jazz|Yêu Lại Từ Đầu)$/,
+      })
+      .first();
+    await background.click();
+    await p
+      .locator("header button[aria-pressed=true]")
+      .waitFor({ timeout: 5000 });
+    await background.click();
     await click("Tin tức");
     await click("Trong nước");
     await p.locator("article").first().waitFor({ timeout: 15000 });
@@ -46,6 +54,11 @@ try {
       );
     });
     await p.getByText("Morning Radio").waitFor({ timeout: 3000 });
+    await click("Tài khoản");
+    await p.getByLabel("Tên hiển thị").fill("  Minh Anh  ");
+    await click("Tiếp tục bằng tên");
+    const greeting = p.getByRole("heading", { name: /, Minh Anh!$/ });
+    await greeting.waitFor({ timeout: 5000 });
     await click("Cài đặt");
     await p.getByLabel("Số tin mỗi sáng").fill("3");
     await click("Lưu cài đặt");
@@ -53,10 +66,45 @@ try {
       .getByText("Đã lưu cài đặt trên thiết bị này.")
       .waitFor({ timeout: 5000 });
     await p.reload({ waitUntil: "domcontentloaded" });
+    await greeting.waitFor({ timeout: 5000 });
     await p.getByText("3 tin nổi bật").waitFor({ timeout: 10000 });
     assert.equal(await p.locator("article").count(), 3);
     await click("Ghi nhận buổi tập");
     await click("Đã tập hôm nay");
+    await fits();
+    await click("Nhạc");
+    await fits();
+    await click("Yêu thích Quiet Night");
+    await click("Yêu thích");
+    await p.locator(".track button").first().click();
+    await p.getByText("Đang phát", { exact: true }).waitFor({ timeout: 5000 });
+    await p.getByLabel("Vị trí phát").fill("35");
+    await click("Tạm dừng");
+    await click("Lofi");
+    await p.locator(".track button").first().click();
+    await click("Bài tiếp");
+    await p
+      .locator(".deck h2")
+      .getByText("Quiet Night")
+      .waitFor({ timeout: 3000 });
+    await click("Ngẫu nhiên");
+    await click("Lặp danh sách");
+    await click("Hôm nay");
+    await p.locator(".mini").waitFor();
+    await fits();
+    await p.reload();
+    await click("Nhạc");
+    await click("Yêu thích");
+    assert.equal(await p.locator(".track").count(), 1);
+    assert.equal(
+      await p.getByRole("button", { name: "Tạm dừng", exact: true }).count(),
+      0,
+    );
+    await click("Tài khoản");
+    await click("Xóa tên");
+    assert.equal(await p.getByLabel("Tên hiển thị").inputValue(), "");
+    await click("Đã lưu");
+    assert.equal(await p.locator("article").count(), 1);
     await fits();
     assert.deepEqual(errors, []);
     console.log(width, "OK");

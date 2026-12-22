@@ -26,3 +26,4 @@
 **/*.pem
 **/*.db
 **/node_modules/
+frontend/public/local-music/

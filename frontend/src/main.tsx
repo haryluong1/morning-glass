@@ -5,4 +5,10 @@ import "@fontsource/be-vietnam-pro/500.css";
 import "@fontsource/be-vietnam-pro/600.css";
 import "@fontsource/be-vietnam-pro/700.css";
 import "./style.css";
-createRoot(document.getElementById("root")!).render(<App />);
+import "./library.css";
+import { AccountProvider } from "./features/account/Account";
+createRoot(document.getElementById("root")!).render(
+  <AccountProvider>
+    <App />
+  </AccountProvider>,
+);

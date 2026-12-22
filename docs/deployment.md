@@ -35,3 +35,7 @@ Không commit `.data/`, `.env`, file khóa hay database. SQLite và khóa VAPID 
 - [Railway Free](https://docs.railway.com/pricing/free-plan) có thể cho service ngủ khi không có lưu lượng ra ngoài. Scheduler hiện chạy trong FastAPI và chỉ xử lý lịch trùng phút. Nếu service ngủ suốt phút đã hẹn, app sẽ bỏ lỡ thông báo. Health check không thay thế scheduler bên ngoài. Để gửi ổn định, cần dịch vụ chạy liên tục hoặc bổ sung tác vụ ngoài có xác thực và xử lý gửi bù.
 - Nếu nguồn ngoài trả dữ liệu rỗng, kiểm tra log và quyền kết nối outbound của tài khoản Trial. `/health` chỉ kiểm tra ứng dụng đã khởi động, không gọi nguồn tin.
 - Domain Railway là địa chỉ công khai. API quản lý đăng ký chưa giới hạn tần suất và chưa xác minh quyền sở hữu endpoint. Cân nhắc giới hạn truy cập khi thử nghiệm. Xem [hướng dẫn bảo trì](maintenance.md) trước khi chia sẻ rộng rãi.
+
+## Bật đồng bộ
+
+Làm theo [hướng dẫn Google OAuth](accounts-music.md) để khai báo callback và bốn biến phía server. Sao lưu volume trước khi nâng cấp. Migration 002 chạy tự động. Khi đổi domain, cập nhật cả APP_BASE_URL và callback ở Google.

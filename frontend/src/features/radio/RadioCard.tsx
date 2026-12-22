@@ -42,7 +42,7 @@ export function RadioCard({
         </button>
         <button onClick={toggleMusic} className={music ? "on" : ""}>
           <Music2 size={16} />
-          {music ? "Tắt Jazz" : "Coffee Jazz"}
+          {music ? "Tạm dừng nhạc" : player.song.title}
         </button>
       </div>
     </section>

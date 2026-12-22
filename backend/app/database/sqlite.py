@@ -9,6 +9,7 @@ from ..core.config import MIGRATIONS
 @contextmanager
 def connect(path: Path) -> Iterator[sqlite3.Connection]:
     with closing(sqlite3.connect(path)) as db, db:
+        db.execute("PRAGMA foreign_keys = ON")
         yield db
 
 

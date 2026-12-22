@@ -1,0 +1,134 @@
+[
+  {
+    "id": "a-short-walk-with-you",
+    "title": "A Short Walk With You",
+    "artist": "Purrple Cat",
+    "genre": "Lofi",
+    "duration": 91,
+    "url": "/music/a-short-walk-with-you.mp3",
+    "source": "https://commons.wikimedia.org/wiki/File:Purrple_Cat_-_A_Short_Walk_With_You.ogg",
+    "license": "CC BY 4.0",
+    "link": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  {
+    "id": "quiet-night",
+    "title": "Quiet Night",
+    "artist": "Purrple Cat",
+    "genre": "Lofi",
+    "duration": 243,
+    "url": "/music/quiet-night.mp3",
+    "source": "https://commons.wikimedia.org/wiki/File:Purrple_Cat_-_Quiet_Night.ogg",
+    "license": "CC BY 4.0",
+    "link": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  {
+    "id": "sigh",
+    "title": "Sigh",
+    "artist": "Purrple Cat",
+    "genre": "Lofi",
+    "duration": 166,
+    "url": "/music/sigh.mp3",
+    "source": "https://commons.wikimedia.org/wiki/File:Purrple_Cat_-_Sigh.ogg",
+    "license": "CC BY 4.0",
+    "link": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  {
+    "id": "eternal-hope",
+    "title": "Eternal Hope",
+    "artist": "Kevin MacLeod (incompetech.com)",
+    "genre": "Piano",
+    "duration": 284,
+    "url": "/music/eternal-hope.mp3",
+    "source": "https://commons.wikimedia.org/wiki/File:Eternal_Hope_%28ISRC_USUAN1100238%29.mp3",
+    "license": "CC BY 3.0",
+    "link": "https://creativecommons.org/licenses/by/3.0/"
+  },
+  {
+    "id": "night-on-the-docks-piano",
+    "title": "Night on the Docks - Piano",
+    "artist": "Kevin MacLeod (incompetech.com)",
+    "genre": "Piano",
+    "duration": 174,
+    "url": "/music/night-on-the-docks-piano.mp3",
+    "source": "https://commons.wikimedia.org/wiki/File:Night_on_the_Docks_-_Piano_%28ISRC_USUAN1100135%29.mp3",
+    "license": "CC BY 3.0",
+    "link": "https://creativecommons.org/licenses/by/3.0/"
+  },
+  {
+    "id": "snowdrop",
+    "title": "Snowdrop",
+    "artist": "Kevin MacLeod (incompetech.com)",
+    "genre": "Piano",
+    "duration": 278,
+    "url": "/music/snowdrop.mp3",
+    "source": "https://commons.wikimedia.org/wiki/File:MacLeod%2C_Kevin_-_Snowdrop.ogg",
+    "license": "CC BY 3.0 US",
+    "link": "https://creativecommons.org/licenses/by/3.0/us/"
+  },
+  {
+    "id": "jazz-brunch",
+    "title": "Jazz Brunch",
+    "artist": "Kevin MacLeod (incompetech.com)",
+    "genre": "Jazz",
+    "duration": 323,
+    "url": "/music/jazz-brunch.mp3",
+    "source": "https://commons.wikimedia.org/wiki/File:Jazz_Brunch_%28ISRC_USUAN1700074%29.mp3",
+    "license": "CC BY 3.0",
+    "link": "https://creativecommons.org/licenses/by/3.0/"
+  },
+  {
+    "id": "cool-vibes",
+    "title": "Cool Vibes",
+    "artist": "Kevin MacLeod (incompetech.com)",
+    "genre": "Jazz",
+    "duration": 218,
+    "url": "/music/cool-vibes.mp3",
+    "source": "https://commons.wikimedia.org/wiki/File:Cool_Vibes_%28ISRC_USUAN1100863%29.mp3",
+    "license": "CC BY 3.0",
+    "link": "https://creativecommons.org/licenses/by/3.0/"
+  },
+  {
+    "id": "bossa-antigua",
+    "title": "Bossa Antigua",
+    "artist": "Kevin MacLeod (incompetech.com)",
+    "genre": "Jazz",
+    "duration": 283,
+    "url": "/music/bossa-antigua.mp3",
+    "source": "https://commons.wikimedia.org/wiki/File:Bossa_Antigua_%28ISRC_USUAN1700069%29.mp3",
+    "license": "CC BY 3.0",
+    "link": "https://creativecommons.org/licenses/by/3.0/"
+  },
+  {
+    "id": "birds-forest",
+    "title": "Birds Forest",
+    "artist": "Barracuda1983",
+    "genre": "Thiên nhiên",
+    "duration": 15,
+    "url": "/music/birds-forest.mp3",
+    "source": "https://commons.wikimedia.org/wiki/File:Birds_forest.ogg",
+    "license": "Public domain",
+    "link": "https://creativecommons.org/publicdomain/mark/1.0/"
+  },
+  {
+    "id": "oceanwavescrushing",
+    "title": "Oceanwavescrushing",
+    "artist": "Luftrum",
+    "genre": "Thiên nhiên",
+    "duration": 120,
+    "url": "/music/oceanwavescrushing.mp3",
+    "source": "https://commons.wikimedia.org/wiki/File:Oceanwavescrushing.ogg",
+    "license": "CC BY 3.0",
+    "link": "https://creativecommons.org/licenses/by/3.0/"
+  },
+  {
+    "id": "light-rain-distant-thunder-july-th",
+    "title": "Light Rain Distant Thunder July 5th 2016",
+    "artist": "kvgarlic",
+    "genre": "Thiên nhiên",
+    "duration": 110,
+    "url": "/music/light-rain-distant-thunder-july-th.mp3",
+    "source": "https://commons.wikimedia.org/wiki/File:Light_Rain_Distant_Thunder_July_5th_2016.wav",
+    "license": "CC0",
+    "link": "https://creativecommons.org/publicdomain/zero/1.0/"
+  }
+]

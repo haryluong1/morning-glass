@@ -1,0 +1,53 @@
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import {
+  apply,
+  changed,
+  diff,
+  empty,
+  settingsFor,
+} from "../src/features/account/sync.ts";
+import { initial } from "../src/config/settings.ts";
+import catalog from "../src/features/music/catalog.json" with { type: "json" };
+import { statSync } from "node:fs";
+test("Pending edits preserve unrelated changes and remove duplicates", () => {
+  const remote = {
+    ...empty,
+    training: ["a", "b"],
+    saved: [{ url: "1" }, { url: "2" }],
+  };
+  const edit = {
+    training: diff(["a"], ["c"]),
+    saved: [{ url: "1" }],
+    removed: ["2"],
+  };
+  const result = apply(remote, edit);
+  assert.deepEqual(result.training, ["b", "c"]);
+  assert.deepEqual(result.saved, [{ url: "1" }]);
+  assert.deepEqual(apply(result, edit), result);
+});
+test("Device preferences stay local", () => {
+  const local = {
+    ...initial,
+    alarm: "08:00",
+    enabled: true,
+    model: "test",
+    name: "My",
+  };
+  assert.deepEqual(changed(initial, local), { name: "My" });
+  assert.deepEqual(settingsFor({ ...empty, settings: { count: 2 } }, local), {
+    ...local,
+    name: "",
+    count: 2,
+  });
+});
+test("Each recording has a source, redistribution credit and local audio", () => {
+  assert.equal(new Set(catalog.map((t) => t.id)).size, 12);
+  for (const t of catalog) {
+    assert.match(t.source, /^https:\/\/commons.wikimedia.org/);
+    assert.ok(t.license && t.artist && t.link && t.duration > 0);
+    assert.ok(
+      statSync(new URL("../public" + t.url, import.meta.url)).size > 100000,
+    );
+  }
+});

@@ -6,7 +6,7 @@ Các ví dụ JSON dưới đây là dữ liệu minh họa. Xem [routes.py](../
 
 ## HTTP API
 
-Ứng dụng chưa có đăng nhập. Frontend và backend dùng cùng origin khi serve từ `dist/`. Khi phát triển, Vite chuyển tiếp `/api`.
+Xem [API tài khoản và đồng bộ](accounts-music.md). Frontend và backend dùng cùng origin khi serve từ `dist/`. Khi phát triển, Vite chuyển tiếp `/api`.
 
 | Phương thức | Đường dẫn | Kết quả |
 | --- | --- | --- |
@@ -94,6 +94,8 @@ Body dùng `Content-Type: application/json`. Dữ liệu minh họa dưới đâ
 
 ### Trình duyệt
 
+Bảng dưới mô tả hồ sơ khách. Các khóa âm thanh và đồng bộ được mô tả trong [tài liệu tài khoản](accounts-music.md).
+
 | Khóa localStorage | Giá trị JSON | Vòng đời |
 | --- | --- | --- |
 | `settings` | `name`, `model`, `count`, `alarm`, `home`, `topics`, `enabled`, `rate` | Khởi tạo từ `initial`, cập nhật khi lưu cài đặt |
@@ -106,7 +108,7 @@ Dữ liệu tách theo giao thức, host và cổng. Ví dụ `localhost` và `1
 
 - `.data/<key>.json` là cache có thể tạo lại khi có mạng.
 - `.data/push.pem` là khóa riêng của ứng dụng. Giữ ổn định qua các lần triển khai. Việc thay khóa có thể đòi hỏi đăng ký lại.
-- `.data/devices.db` chứa bảng SQLite `devices`. Một dòng tương ứng một endpoint. Không có bảng người dùng hoặc bảng tin cá nhân.
+- `.data/devices.db` chứa bảng SQLite `devices`. Một dòng tương ứng một endpoint. Migration 002 bổ sung tài khoản, phiên và dữ liệu đồng bộ.
 
 ```sql
 CREATE TABLE IF NOT EXISTS devices(
@@ -118,4 +120,4 @@ CREATE TABLE IF NOT EXISTS devices(
 CREATE INDEX IF NOT EXISTS devices_alarm ON devices(alarm);
 ```
 
-`info` chứa JSON của đăng ký gồm endpoint và keys. `alarm` lưu giờ địa phương. `sent` lưu ngày đã gửi thành công theo giờ Việt Nam. Đổi giờ sau khi đã gửi trong ngày vẫn giữ `sent`. Khi khởi động, [migrate()](../backend/app/database/sqlite.py) đọc `PRAGMA user_version` và thực thi các tập tin SQL còn thiếu trong [backend/migrations](../backend/migrations). Phiên bản 001 giữ lại bảng cũ, bổ sung chỉ mục theo giờ và đặt phiên bản 1. Mỗi tập tin và lần tăng phiên bản nằm trong cùng giao dịch. Các thay đổi tiếp theo dùng file mới đánh số liên tiếp, ví dụ `002_example.sql`. Không sửa migration đã triển khai và không tự mở giao dịch trong file SQL. Sao lưu riêng tư cơ sở dữ liệu và khóa khi chuyển máy, không đưa `.data/` vào mã nguồn.
+`info` chứa JSON của đăng ký gồm endpoint và keys. `alarm` lưu giờ địa phương. `sent` lưu ngày đã gửi thành công theo giờ Việt Nam. Đổi giờ sau khi đã gửi trong ngày vẫn giữ `sent`. Khi khởi động, [migrate()](../backend/app/database/sqlite.py) đọc `PRAGMA user_version` và thực thi các tập tin SQL còn thiếu trong [backend/migrations](../backend/migrations). Phiên bản 001 giữ lại bảng cũ, bổ sung chỉ mục theo giờ và đặt phiên bản 1. Mỗi tập tin và lần tăng phiên bản nằm trong cùng giao dịch. Các thay đổi tiếp theo dùng file mới đánh số liên tiếp, ví dụ `003_example.sql`. Không sửa migration đã triển khai và không tự mở giao dịch trong file SQL. Sao lưu riêng tư cơ sở dữ liệu và khóa khi chuyển máy, không đưa `.data/` vào mã nguồn.

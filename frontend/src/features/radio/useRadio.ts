@@ -1,10 +1,9 @@
 import { useState, useEffect, useRef } from "react";
-import { jazz } from "./jazz";
+import { useMusic } from "../music/useMusic";
 import { announce } from "./announce";
 import type { Settings } from "../../config/settings";
 export function useRadio(cfg: Settings, msg: (s: string) => void) {
-  const [music, play] = useState<ReturnType<typeof jazz> | null>(null),
-    [reading, read] = useState(false);
+  const [reading, read] = useState(false);
   const generation = useRef(0);
   const [preparing, prepare] = useState(false);
   async function listen(script: string[]) {
@@ -23,9 +22,7 @@ export function useRadio(cfg: Settings, msg: (s: string) => void) {
       prepare(false);
     }
   }
-  useEffect(() => {
-    music?.duck(reading);
-  }, [reading, music]);
+  const player = useMusic(reading, msg);
   function stop() {
     generation.current++;
     window.speechSynthesis?.cancel();
@@ -67,13 +64,6 @@ export function useRadio(cfg: Settings, msg: (s: string) => void) {
     }
     next();
   }
-  const toggleMusic = () => {
-    if (music) {
-      play(null);
-    } else play(jazz());
-  };
-
-  useEffect(() => () => music?.stop(), [music]);
   useEffect(
     () => () => {
       generation.current++;
@@ -87,8 +77,7 @@ export function useRadio(cfg: Settings, msg: (s: string) => void) {
     listen,
     speak,
     stop,
-    toggleMusic,
-    music: !!music,
+    ...player,
   };
 }
 export type Player = ReturnType<typeof useRadio>;

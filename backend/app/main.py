@@ -5,6 +5,8 @@ from pathlib import Path
 from fastapi import FastAPI
 from fastapi.staticfiles import StaticFiles
 
+from .api.v1.account import install_accounts
+from .repositories.accounts import Accounts
 from .api.v1.routes import create_router
 from .core.config import DATA, DIST
 from .database.sqlite import migrate
@@ -41,6 +43,7 @@ def create_app(data_dir: Path = DATA, *, start_scheduler: bool = True) -> FastAP
         # Respond after startup, without contacting external news providers.
         return {"status": "ok"}
 
+    install_accounts(app, Accounts(devices.path))
     app.state.notifications = notifications
     router = create_router(feeds, notifications)
     app.include_router(router, prefix="/api/v1")

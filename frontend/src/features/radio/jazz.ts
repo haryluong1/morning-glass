@@ -66,8 +66,12 @@ export function jazz() {
   fill();
   const timer = setInterval(fill, 500);
   return {
-    duck: (on: boolean) =>
-      volume.gain.setTargetAtTime(on ? 0.035 : 0.15, ctx.currentTime, 0.2),
+    duck: (on: boolean, level: number) =>
+      volume.gain.setTargetAtTime(
+        (on ? 0.035 : 0.15) * level,
+        ctx.currentTime,
+        0.2,
+      ),
     stop: () => {
       clearInterval(timer);
       void ctx.close();

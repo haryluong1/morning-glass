@@ -7,12 +7,15 @@ import {
   Sunrise,
   Music2,
   Bell,
+  CircleUserRound,
+  Headphones,
 } from "lucide-react";
 import type { Player } from "../features/radio/useRadio";
 export const navigation = {
   home: { label: "Hôm nay", icon: House },
   news: { label: "Tin tức", icon: Newspaper },
   fighting: { label: "Võ thuật", icon: Trophy },
+  music: { label: "Nhạc", icon: Headphones },
   saved: { label: "Đã lưu", icon: Bookmark },
   settings: { label: "Cài đặt", icon: Settings2 },
 };
@@ -21,7 +24,7 @@ export type Navigate = (page: Page, filter?: string) => void;
 export function Header({
   page,
   go,
-  player: { music, toggleMusic },
+  player: { music, toggleMusic, song },
   enabled,
 }: {
   page: Page;
@@ -52,9 +55,16 @@ export function Header({
       </nav>
       <div className="tools">
         <button
+          className="round"
+          aria-label="Tài khoản"
+          onClick={() => go("settings")}
+        >
+          <CircleUserRound size={19} />
+        </button>
+        <button
           className={"round " + (music ? "on" : "")}
           aria-pressed={!!music}
-          aria-label="Coffee Jazz"
+          aria-label={song.title}
           onClick={toggleMusic}
         >
           <Music2 size={19} />

@@ -2,7 +2,7 @@
 
 [Chỉ mục](README.md) · [API và dữ liệu](api-data.md) · [Bảo trì](maintenance.md)
 
-Morning Glass là một ứng dụng React và một backend FastAPI phân lớp. Trình duyệt giữ hồ sơ, chọn bản tin và phát âm thanh. Máy chủ lấy dữ liệu từ các nguồn ngoài, quản lý đăng ký Push và chạy lịch gửi. Các module dùng chung một tiến trình backend và một SQLite.
+Morning Glass là một ứng dụng React và một backend FastAPI phân lớp. Trình duyệt giữ hồ sơ khách, chọn bản tin và phát âm thanh. Máy chủ đồng bộ hồ sơ Google, lấy dữ liệu từ các nguồn ngoài, quản lý đăng ký Push và chạy lịch gửi. Các module dùng chung một tiến trình backend và một SQLite.
 
 ```mermaid
 flowchart LR
@@ -93,6 +93,8 @@ Khi bắt đầu vòng đời ứng dụng, backend tạo thư mục dữ liệu
 | Cập nhật tin | [useFeeds](../frontend/src/hooks/useFeeds.ts), [brief.ts](../frontend/src/features/news/brief.ts) | Phân biệt dữ liệu thô, danh sách xen kẽ và bản tin sau khi lọc. |
 | Sửa võ thuật | [fighters.json](../shared/fighters.json), [events.ts](../frontend/src/features/fighting/events.ts), [events.py](../backend/app/providers/events.py) | Tên võ sĩ, lọc bài và phân tích lịch là ba việc riêng. |
 | Gợi ý trang phục | [outfit.ts](../frontend/src/features/weather/outfit.ts) | Đầu vào gồm dự báo và giờ về. Hà Nội hiện còn được dùng trong nguồn dữ liệu, phần hiển thị, radio và Push. |
+| Tài khoản | [Account.tsx](../frontend/src/features/account/Account.tsx), [sync.ts](../frontend/src/features/account/sync.ts), [API](../backend/app/api/v1/account.py) | [Phiên, hàng đợi và nhập dữ liệu khách](accounts-music.md). |
+| Nhạc | [useMusic.ts](../frontend/src/features/music/useMusic.ts), [MusicPage.tsx](../frontend/src/features/music/MusicPage.tsx) | Trình phát, playlist, điều khiển và nguồn bản thu. |
 | Radio | [script.ts](../frontend/src/features/radio/script.ts), [useRadio](../frontend/src/features/radio/useRadio.ts) | Kịch bản, giọng đọc và Coffee Jazz tách riêng. App giữ trình phát khi đổi trang. |
 | Tập luyện | [TrainingCard](../frontend/src/features/training/TrainingCard.tsx) | Ngày tập được lưu ở trình duyệt hiện tại. |
 | Đổi nguồn | [sources.py](../backend/app/providers/sources.py), [providers/feeds.py](../backend/app/providers/feeds.py) | URL, parser, kiểm tra schema và cache thuộc các bước khác nhau. |

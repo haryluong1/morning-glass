@@ -4,7 +4,7 @@ import {
   useSettingsForm,
   type SettingsFormProps,
 } from "../features/settings/useSettingsForm";
-export function SettingsPage(props: SettingsFormProps) {
+export function SettingsPage(props: SettingsFormProps & { showName: boolean }) {
   const { draft, edit, saving, submit } = useSettingsForm(props);
   return (
     <form
@@ -43,15 +43,17 @@ export function SettingsPage(props: SettingsFormProps) {
         <Settings2 />
         Cá nhân hóa
       </h2>
-      <label>
-        Tên hiển thị
-        <input
-          maxLength={24}
-          value={draft.name}
-          placeholder="Tên của bạn"
-          onChange={(e) => edit({ ...draft, name: e.target.value })}
-        />
-      </label>
+      {props.showName && (
+        <label>
+          Tên hiển thị
+          <input
+            maxLength={24}
+            value={draft.name}
+            placeholder="Tên của bạn"
+            onChange={(e) => edit({ ...draft, name: e.target.value })}
+          />
+        </label>
+      )}
       <label>
         Giờ về nhà
         <select

@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 
-function readStored<T>(key: string, defaults: T): T {
+export function readStored<T>(key: string, defaults: T): T {
   try {
     const raw = JSON.parse(localStorage.getItem(key) ?? "null");
     if (

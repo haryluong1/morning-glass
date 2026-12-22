@@ -1,6 +1,8 @@
 # Morning Glass
 
-Bản tin cá nhân cho Hà Nội, viết bằng React, TypeScript và FastAPI. Ứng dụng dùng múi giờ Việt Nam. Người dùng có thể chọn từ 1 đến 20 tin, theo dõi lịch võ thuật, lưu bài, nghe radio, phát Coffee Jazz và đánh dấu ngày tập. Dữ liệu cá nhân nằm trong trình duyệt, riêng đăng ký Push được lưu ở máy chủ.
+Bản tin cá nhân cho Hà Nội, viết bằng React, TypeScript và FastAPI. Ứng dụng dùng múi giờ Việt Nam. Người dùng có thể chọn từ 1 đến 20 tin, theo dõi lịch võ thuật, lưu bài, nghe radio, nghe Lofi, Piano, Jazz hoặc âm thanh thiên nhiên và đánh dấu ngày tập. Có thể dùng chế độ khách hoặc đăng nhập Google để đồng bộ cài đặt, bài đã lưu, ngày tập và nhạc yêu thích. Giờ báo riêng trên từng thiết bị.
+
+[Xem cách bật đăng nhập Google](docs/accounts-music.md) · [Nguồn và giấy phép 12 bản thu](frontend/public/music/CREDITS.md)
 
 ## Tài liệu dự án
 

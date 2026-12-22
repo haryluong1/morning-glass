@@ -1,6 +1,6 @@
 # Morning Glass cho người tiếp quản dự án
 
-Morning Glass là ứng dụng web cá nhân cho người đọc bản tin sáng tại Hà Nội. Người dùng có thể nghe bản tin, xem thời tiết, theo dõi võ thuật và đặt giờ nhận Web Push. Không cần tài khoản. Mỗi trình duyệt giữ một hồ sơ riêng. Ứng dụng chưa đồng bộ cài đặt giữa các thiết bị.
+Morning Glass là ứng dụng web cá nhân cho người đọc bản tin sáng tại Hà Nội. Người dùng có thể nghe bản tin, xem thời tiết, theo dõi võ thuật và đặt giờ nhận Web Push. Chế độ khách lưu dữ liệu trên trình duyệt. [Đăng nhập Google](accounts-music.md) cho phép đồng bộ dữ liệu cá nhân giữa các thiết bị.
 
 | Việc cần làm | Bắt đầu ở đâu |
 | --- | --- |
@@ -27,9 +27,9 @@ Thư mục `docs/` chứa tài liệu Markdown trong mã nguồn. Đường dẫ
 | Hôm nay | Thời tiết và AQI tại Hà Nội, gợi ý trang phục, âm lịch, một số ngày lễ, từ tiếng Anh xoay vòng và đánh dấu ngày tập. |
 | Tin tức | Mặc định 5 tin, cấu hình từ 1 đến 20. Có thể ít hơn khi nguồn thiếu dữ liệu. Giá vàng là tin thị trường và liên kết PNJ. |
 | Võ thuật | Tin về các giải và hai võ sĩ Việt Nam, lịch ONE và UFC. Mở trang nguồn để xem kết quả. |
-| Đã lưu | Lưu bản sao bài tóm tắt trên thiết bị, dùng URL để nhận diện. |
+| Đã lưu | Lưu bản sao bài tóm tắt trong hồ sơ khách hoặc tài khoản, dùng URL để nhận diện. |
 | Cài đặt | Mặc định 06:00, giờ về 19h, Push tắt. Cần lưu để áp dụng. |
-| Âm thanh | Coffee Jazz phát khi người dùng bật. Radio mặc định đọc kịch bản có sẵn. Ollama là tùy chọn khi chạy trên máy cục bộ. |
+| Âm thanh | Có 12 bản thu và Coffee Jazz trực tiếp. Nhạc chỉ phát khi người dùng bật. Radio mặc định đọc kịch bản có sẵn. Ollama là tùy chọn khi chạy trên máy cục bộ. |
 | Chạy nền | Backend kiểm tra lịch Push. Trình duyệt tạo bản tin cá nhân hóa khi mở app. Service worker chưa lưu giao diện để dùng ngoại tuyến. |
 
 Khi thay đổi hành vi, cập nhật cùng lúc mã, test và trang tài liệu tương ứng. Ví dụ, nếu thay đổi định dạng ngày của một sự kiện, cập nhật cả ví dụ API và quy tắc phân loại sự kiện.
