@@ -1,0 +1,72 @@
+import {
+  House,
+  Newspaper,
+  Trophy,
+  Bookmark,
+  Settings2,
+  Sunrise,
+  Music2,
+  Bell,
+} from "lucide-react";
+import type { Player } from "../features/radio/useRadio";
+export const navigation = {
+  home: { label: "Hôm nay", icon: House },
+  news: { label: "Tin tức", icon: Newspaper },
+  fighting: { label: "Võ thuật", icon: Trophy },
+  saved: { label: "Đã lưu", icon: Bookmark },
+  settings: { label: "Cài đặt", icon: Settings2 },
+};
+export type Page = keyof typeof navigation;
+export type Navigate = (page: Page, filter?: string) => void;
+export function Header({
+  page,
+  go,
+  player: { music, toggleMusic },
+  enabled,
+}: {
+  page: Page;
+  go: Navigate;
+  player: Player;
+  enabled: boolean;
+}) {
+  return (
+    <header>
+      <button className="brand" onClick={() => go("home")}>
+        <Sunrise size={31} />
+        Morning Glass
+      </button>
+      <nav>
+        {(Object.keys(navigation) as Page[]).map((i) => {
+          const { icon: Icon, label: p } = navigation[i];
+          return (
+            <button
+              key={i}
+              onClick={() => go(i)}
+              className={page === i ? "active" : ""}
+            >
+              <Icon size={17} />
+              {p}
+            </button>
+          );
+        })}
+      </nav>
+      <div className="tools">
+        <button
+          className={"round " + (music ? "on" : "")}
+          aria-pressed={!!music}
+          aria-label="Coffee Jazz"
+          onClick={toggleMusic}
+        >
+          <Music2 size={19} />
+        </button>
+        <button
+          className="round"
+          aria-label="Thông báo"
+          onClick={() => go("settings")}
+        >
+          <Bell size={19} fill={enabled ? "currentColor" : "none"} />
+        </button>
+      </div>
+    </header>
+  );
+}
