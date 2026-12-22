@@ -11,6 +11,13 @@ try {
       if (r.url().includes("/api/") && !r.ok())
         errors.push(r.url() + " " + r.status());
     });
+    await p.addInitScript(() => {
+      const play = HTMLMediaElement.prototype.play;
+      HTMLMediaElement.prototype.play = function () {
+        window.testAudio = this;
+        return play.call(this);
+      };
+    });
     await p.goto(base, { waitUntil: "domcontentloaded" });
     await p.locator("article").first().waitFor({ timeout: 15000 });
     await p.evaluate(() => document.fonts.ready);
@@ -30,13 +37,22 @@ try {
     await fits();
     const background = p
       .getByRole("button", {
-        name: /^(Coffee Jazz|Yêu Lại Từ Đầu)$/,
+        name: "Yêu Lại Từ Đầu",
+        exact: true,
       })
       .first();
+    assert.equal(await p.evaluate(() => window.testAudio), undefined);
     await background.click();
     await p
       .locator("header button[aria-pressed=true]")
       .waitFor({ timeout: 5000 });
+    assert.deepEqual(
+      await p.evaluate(() => ({
+        path: new URL(window.testAudio.currentSrc).pathname,
+        loop: window.testAudio.loop,
+      })),
+      { path: "/music/yeu-lai-tu-dau.mp3", loop: true },
+    );
     await background.click();
     await click("Tin tức");
     await click("Trong nước");

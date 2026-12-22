@@ -15,7 +15,7 @@ import {
   Trees,
   Music2,
 } from "lucide-react";
-import { genres, live, localBackground, type Song } from "./useMusic";
+import { backgroundTrack, genres, live, type Song } from "./useMusic";
 import type { Player } from "../radio/useRadio";
 function time(n: number) {
   return Math.floor(n / 60) + ":" + String(n % 60).padStart(2, "0");
@@ -135,8 +135,12 @@ export function MusicPage({ p }: { p: Player }) {
         </div>
         {song === live ? (
           <small>Nhạc tạo trực tiếp bằng Web Audio</small>
-        ) : song === localBackground ? (
-          <small>Tệp nhạc trên máy này</small>
+        ) : song === backgroundTrack ? (
+          <small>
+            <a href={song.source} target="_blank" rel="noreferrer">
+              MV chính thức
+            </a>
+          </small>
         ) : (
           <small>
             <a href={song.source} target="_blank" rel="noreferrer">
@@ -191,17 +195,13 @@ export function MusicPage({ p }: { p: Player }) {
                       : time(t.duration)}
                 </small>
               </button>
-              {t !== localBackground && (
-                <button
-                  aria-label={
-                    (liked ? "Bỏ yêu thích " : "Yêu thích ") + t.title
-                  }
-                  aria-pressed={liked}
-                  onClick={() => like(t.id)}
-                >
-                  <Heart size={19} fill={liked ? "currentColor" : "none"} />
-                </button>
-              )}
+              <button
+                aria-label={(liked ? "Bỏ yêu thích " : "Yêu thích ") + t.title}
+                aria-pressed={liked}
+                onClick={() => like(t.id)}
+              >
+                <Heart size={19} fill={liked ? "currentColor" : "none"} />
+              </button>
             </div>
           );
         })}

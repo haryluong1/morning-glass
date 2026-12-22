@@ -1,5 +1,7 @@
 # Morning Glass
 
+Nhạc nền mặc định là **Yêu Lại Từ Đầu** của Khắc Việt. Tệp MP3 được chuyển từ bản người quản lý ứng dụng cung cấp. [MV chính thức](https://www.youtube.com/watch?v=42Uvxt7i5dw).
+
 Các bản thu từ Wikimedia Commons được chuyển sang MP3 stereo 96 kbps. Coffee Jazz được tạo trực tiếp bằng Web Audio.
 
 - [A Short Walk With You](https://commons.wikimedia.org/wiki/File:Purrple_Cat_-_A_Short_Walk_With_You.ogg) · Purrple Cat · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)

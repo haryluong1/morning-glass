@@ -16,51 +16,48 @@ export const live = {
   link: "",
 };
 export type Song = typeof live;
-export const localBackground: Song | undefined = import.meta.env
-  .HAS_LOCAL_BACKGROUND
-  ? {
-      id: "yeu-lai-tu-dau-local",
-      title: "Yêu Lại Từ Đầu",
-      artist: "Khắc Việt",
-      genre: "Nhạc nền",
-      duration: 228,
-      url: "/local-music/yeu-lai-tu-dau.mp3",
-      source: "",
-      license: "",
-      link: "",
-    }
-  : undefined;
-const songs = localBackground
-  ? [...catalog, live, localBackground]
-  : [...catalog, live];
+export const backgroundTrack: Song = {
+  id: "yeu-lai-tu-dau",
+  title: "Yêu Lại Từ Đầu",
+  artist: "Khắc Việt",
+  genre: "Nhạc nền",
+  duration: 228,
+  url: "/music/yeu-lai-tu-dau.mp3",
+  source: "https://www.youtube.com/watch?v=42Uvxt7i5dw",
+  license: "",
+  link: "",
+};
+const songs = [...catalog, live, backgroundTrack];
 export const genres = [
   "Lofi",
   "Piano",
   "Jazz",
   "Thiên nhiên",
-  ...(localBackground ? [localBackground.genre] : []),
+  backgroundTrack.genre,
   "Yêu thích",
 ];
 export function useMusic(reading: boolean, msg: (s: string) => void) {
   const { favorites, like } = useAccount();
   const [prefs, set] = useStored("music", {
-    id: live.id,
+    id: backgroundTrack.id,
     position: 0,
     volume: 0.65,
     muted: false,
     shuffle: false,
     one: false,
-    playlist: "Jazz",
+    playlist: backgroundTrack.genre,
     hasPlayed: false,
   });
-  const savedSong = songs.find((track) => track.id === prefs.id);
+  const savedId =
+    prefs.id === "yeu-lai-tu-dau-local" ? backgroundTrack.id : prefs.id;
+  const savedSong = songs.find((track) => track.id === savedId);
   const song =
     savedSong === live && !prefs.hasPlayed
-      ? (localBackground ?? live)
-      : (savedSong ?? live);
-  const playlist = song.id === prefs.id ? prefs.playlist : song.genre;
+      ? backgroundTrack
+      : (savedSong ?? backgroundTrack);
+  const playlist = song.id === savedId ? prefs.playlist : song.genre;
   const [genre, browse] = useState(
-    song === live || song === localBackground ? "Lofi" : playlist,
+    song === live || song === backgroundTrack ? "Lofi" : playlist,
   );
   const list = (g: string) =>
     songs.filter((t) =>
@@ -71,7 +68,7 @@ export function useMusic(reading: boolean, msg: (s: string) => void) {
   const audio = useRef<HTMLAudioElement | null>(null);
   const gain = useRef<GainNode | null>(null);
   const stream = useRef<ReturnType<typeof jazz> | null>(null);
-  const [position, move] = useState(song.id === prefs.id ? prefs.position : 0);
+  const [position, move] = useState(song.id === savedId ? prefs.position : 0);
   const level = prefs.muted ? 0 : prefs.volume;
   function volume() {
     stream.current?.duck(reading, level);
@@ -133,7 +130,7 @@ export function useMusic(reading: boolean, msg: (s: string) => void) {
       void (gain.current!.context as AudioContext).resume();
       volume();
       if (a.getAttribute("src") !== t.url) a.src = t.url;
-      a.loop = t === localBackground;
+      a.loop = t === backgroundTrack && playlist === backgroundTrack.genre;
       a.currentTime = at;
       void a.play().catch((e) => {
         if (e.name !== "AbortError") failed();
