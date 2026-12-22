@@ -114,7 +114,7 @@ export function App() {
           <RefreshCw size={15} />
           {busy ? "Đang cập nhật" : "Làm mới"}
         </button>{" "}
-        Open-Meteo · CAMS · VnExpress · Google News · ONE · ESPN
+        Open-Meteo · CAMS · VnExpress · Thanh Niên · Google News · ONE · ESPN
       </footer>
     </div>
   );

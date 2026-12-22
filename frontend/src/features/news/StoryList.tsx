@@ -23,7 +23,11 @@ export function StoryList({
           <a href={x.url} target="_blank" rel="noreferrer">
             {x.image ? (
               <img
+                className="story-thumb"
                 loading="lazy"
+                decoding="async"
+                width={132}
+                height={88}
                 alt=""
                 src={x.image}
                 onError={(e) => (e.currentTarget.hidden = true)}

@@ -26,6 +26,18 @@ for key, slug in {
 }.items():
     URLS[key] = f"https://vnexpress.net/rss/{slug}.rss"
 
+# Publisher thumbnails remain available when VnExpress is unreachable.
+THANH_NIEN_URLS = {
+    key: f"https://thanhnien.vn/rss/{slug}.rss"
+    for key, slug in {
+        "vn": "thoi-su",
+        "world": "the-gioi",
+        "tech": "cong-nghe",
+        "sport": "the-thao",
+        "fun": "giai-tri",
+    }.items()
+}
+
 FALLBACK_URLS = {
     key: f"https://news.google.com/rss/headlines/section/topic/{topic}?hl=vi&gl=VN&ceid=VN:vi"
     for key, topic in {
