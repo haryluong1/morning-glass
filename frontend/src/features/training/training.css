@@ -226,6 +226,13 @@
     display: inline;
   }
 }
+.training-sections button[aria-pressed="false"] {
+  background: #fffffff0;
+  color: var(--ink);
+}
+.training-sections button[aria-pressed="false"]:hover {
+  background: white;
+}
 .training-sections button[aria-pressed="true"]:hover {
   background: var(--ink);
   color: white;
