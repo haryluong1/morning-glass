@@ -1,4 +1,5 @@
 import { topics } from "../types/feeds.ts";
+import type { ThemeChoice } from "./themes.ts";
 export const initial = {
   model: "",
   name: "",
@@ -7,6 +8,8 @@ export const initial = {
   home: 19,
   topics,
   followed: [] as string[],
+  theme: "default" as ThemeChoice,
+  snow: false,
   enabled: false,
   rate: 1,
 };

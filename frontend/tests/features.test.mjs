@@ -13,6 +13,16 @@ import {
 } from "../src/features/fighting/events.ts";
 import { localDate } from "../src/utils/date.ts";
 import { buildScript } from "../src/features/radio/script.ts";
+import { resolveTheme } from "../src/config/themes.ts";
+
+test("seasonal appearance switches on local December dates", () => {
+  assert.equal(resolveTheme("seasonal", "2026-12-14"), "default");
+  assert.equal(resolveTheme("seasonal", "2026-12-15"), "christmas");
+  assert.equal(resolveTheme("seasonal", "2026-12-26"), "christmas");
+  assert.equal(resolveTheme("seasonal", "2026-12-27"), "default");
+  assert.equal(resolveTheme("default", "2026-12-24"), "default");
+  assert.equal(resolveTheme("christmas", "2027-07-01"), "christmas");
+});
 
 test("one title per story, Vietnamese prospects first in fight", () => {
   const { all, young } = collect({

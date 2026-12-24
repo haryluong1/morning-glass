@@ -94,6 +94,30 @@ try {
     const greeting = p.getByRole("heading", { name: /, Minh Anh!$/ });
     await greeting.waitFor({ timeout: 5000 });
     await click("Cài đặt");
+    await p.getByLabel("Chế độ giao diện").selectOption("christmas");
+    assert.equal(await p.locator("html").getAttribute("data-theme"), "default");
+    const sticker = p.locator("header .brand-sticker");
+    assert.equal(await sticker.count(), 0);
+    const snow = p.getByLabel("Tuyết rơi");
+    assert.equal(await snow.isChecked(), false);
+    await snow.check();
+    assert.equal(await p.locator(".snowfall").count(), 0);
+    await click("Xem trước");
+    await sticker.waitFor();
+    assert.equal(
+      await p.locator("html").getAttribute("data-theme"),
+      "christmas",
+    );
+    const snowPreview = p.locator(".snowfall-preview");
+    await snowPreview.waitFor();
+    await p.emulateMedia({ reducedMotion: "reduce" });
+    await snowPreview.waitFor({ state: "hidden" });
+    await p.emulateMedia({ reducedMotion: "no-preference" });
+    await click("Dừng xem trước");
+    assert.equal(await sticker.count(), 0);
+    assert.equal(await p.locator("html").getAttribute("data-theme"), "default");
+    await click("Lưu giao diện");
+    await p.getByText("Đã lưu giao diện.").waitFor({ timeout: 3000 });
     await p.getByLabel("Số tin mỗi sáng").fill("3");
     await click("Lưu cài đặt");
     await p
@@ -101,6 +125,12 @@ try {
       .waitFor({ timeout: 5000 });
     await p.reload({ waitUntil: "domcontentloaded" });
     await greeting.waitFor({ timeout: 5000 });
+    await sticker.waitFor();
+    await p.locator(".snowfall-page").waitFor();
+    assert.equal(
+      await p.locator("html").getAttribute("data-theme"),
+      "christmas",
+    );
     await p.getByText("3 tin nổi bật").waitFor({ timeout: 10000 });
     assert.equal(await p.locator("article").count(), 3);
     await click("Võ thuật");

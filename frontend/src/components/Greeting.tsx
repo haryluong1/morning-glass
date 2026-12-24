@@ -1,11 +1,13 @@
-import { CalendarDays, Clock3 } from "lucide-react";
+import { CalendarDays, Clock3, Star } from "lucide-react";
 import { SolarDate } from "@nghiavuive/lunar_date_vi";
 import type { Dashboard } from "../hooks/useDashboard";
 export function Greeting({
   name,
+  christmas = false,
   data: { dayDate, hour, clock },
 }: {
   name: string;
+  christmas?: boolean;
   data: Dashboard;
 }) {
   const lunar = new SolarDate(dayDate).toLunarDate().get();
@@ -41,6 +43,7 @@ export function Greeting({
       <h1>
         Chào {hour < 12 ? "buổi sáng" : hour < 18 ? "buổi chiều" : "buổi tối"}
         {name ? ", " + name : ""}!
+        {christmas && <Star className="christmas-star" aria-hidden="true" />}
       </h1>
       <div className="date">
         <Clock3 size={17} />

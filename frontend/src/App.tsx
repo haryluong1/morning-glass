@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useLayoutEffect, useState } from "react";
 import { Square, RefreshCw } from "lucide-react";
 import { Header, navigation, type Page } from "./components/Header";
 import { Greeting } from "./components/Greeting";
@@ -12,12 +12,16 @@ import { NewsPage } from "./pages/NewsPage";
 import { FightingPage } from "./pages/FightingPage";
 import { SavedPage } from "./pages/SavedPage";
 import { SettingsPage } from "./pages/SettingsPage";
+import { AppearanceSettings } from "./features/settings/AppearanceSettings";
+import { Snowfall } from "./features/settings/Snowfall";
+import { resolveTheme, type Appearance } from "./config/themes";
 import { AccountCard, useAccount } from "./features/account/Account";
 import { MusicPage, MiniPlayer } from "./features/music/MusicPage";
 
 export function App() {
   const [page, setPage] = useState<Page>("home");
   const [filter, setFilter] = useState("");
+  const [preview, setPreview] = useState<Appearance | null>(null);
   const [message, msg] = useState(
     location.search.includes("login=error")
       ? "Đăng nhập Google chưa thành công. Vui lòng thử lại."
@@ -27,10 +31,21 @@ export function App() {
   const { feeds, busy, staleNames, refresh } = useFeeds();
   const now = useClock();
   const data = useDashboard(feeds, cfg, now);
+  const theme = resolveTheme(preview?.theme ?? cfg.theme, data.day);
+  const snow = theme === "christmas" && (preview?.snow ?? cfg.snow);
   const player = useRadio(cfg, msg);
   const library = { saved, save, busy };
+  useLayoutEffect(() => {
+    const root = document.documentElement;
+    root.dataset.theme = theme;
+    return () => {
+      delete root.dataset.theme;
+    };
+  }, [theme]);
+
   function go(next: Page, topic = "") {
     msg("");
+    setPreview(null);
     setFilter(topic);
     setPage(next);
     window.scrollTo(0, 0);
@@ -41,7 +56,14 @@ export function App() {
   }, msg);
   return (
     <div className="wrap">
-      <Header page={page} go={go} enabled={cfg.enabled} player={player} />
+      {snow && !preview && <Snowfall />}
+      <Header
+        page={page}
+        go={go}
+        enabled={cfg.enabled}
+        player={player}
+        christmas={theme === "christmas"}
+      />
       {player.started && page !== "music" && (
         <MiniPlayer p={player} open={() => go("music")} />
       )}
@@ -58,7 +80,11 @@ export function App() {
         </button>
       )}
       {page === "home" ? (
-        <Greeting data={data} name={cfg.name} />
+        <Greeting
+          data={data}
+          name={cfg.name}
+          christmas={theme === "christmas"}
+        />
       ) : (
         <h1 className="heading">{navigation[page].label}</h1>
       )}
@@ -100,6 +126,13 @@ export function App() {
       {page === "settings" && (
         <>
           <AccountCard onContinue={() => go("home")} />
+          <AppearanceSettings
+            appearance={{ theme: cfg.theme, snow: cfg.snow }}
+            previewing={preview !== null}
+            previewSnow={snow}
+            onPreview={setPreview}
+            onSave={(choice) => setCfg({ ...cfg, ...choice })}
+          />
           <SettingsPage cfg={cfg} setCfg={setCfg} msg={msg} showName={!!user} />
         </>
       )}

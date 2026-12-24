@@ -50,7 +50,7 @@ def test_account(tmp_path, monkeypatch):
 
         op = {
             "id": str(uuid4()),
-            "settings": {"count": 4},
+            "settings": {"count": 4, "theme": "seasonal", "snow": True},
             "favorites": {"sigh": True},
             "training": {"2026-12-20": True},
             "saved": [
@@ -69,6 +69,7 @@ def test_account(tmp_path, monkeypatch):
         assert patch(op).status_code == 403
         headers["Origin"] = BASE
         assert patch({**op, "settings": {"alarm": "06:00"}}).status_code == 422
+        assert patch({**op, "settings": {"theme": "unknown"}}).status_code == 422
         assert patch(op).json()["revision"] == 1
         assert patch(op).json()["revision"] == 1
         result = patch(
@@ -79,7 +80,12 @@ def test_account(tmp_path, monkeypatch):
                 "training": {"2026-12-20": False},
             }
         ).json()
-        assert result["merged"] and result["settings"] == {"name": "An", "count": 4}
+        assert result["merged"] and result["settings"] == {
+            "name": "An",
+            "count": 4,
+            "theme": "seasonal",
+            "snow": True,
+        }
         result = c.post(
             "/api/v1/sync/import",
             headers=headers,

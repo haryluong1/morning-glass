@@ -10,15 +10,33 @@
   --ink: #183652;
   --muted: #455d70;
   --edge: 1px solid #fff9;
+  --wallpaper-wide: url(/dawn.png);
+  --wallpaper-portrait: url(/dawn-mobile.webp);
+  --wallpaper: var(--wallpaper-wide);
+  --wallpaper-position: center;
+  --wallpaper-wash: linear-gradient(105deg, #f4faff52, transparent 80%);
+  --glass-fill: linear-gradient(120deg, #ffffffe0, #f7fbffac);
 }
-body:before {
+:root[data-theme="christmas"] {
+  background: #18332d;
+  color: #1c332a;
+  --ink: #234938;
+  --muted: #41594d;
+  --edge: 1px solid #fff0d9be;
+  --wallpaper-wide: url(/christmas.webp);
+  --wallpaper-portrait: url(/christmas-mobile.webp);
+  --wallpaper-wash: linear-gradient(135deg, #10261cb0, #16282020 62%);
+  --glass-fill: linear-gradient(125deg, #fff9eaf7, #eff4e5e8);
+  --mobile-hero-wash: #12261b78;
+}
+:root[data-theme] body::before {
   content: "";
   position: fixed;
   inset: 0;
   z-index: -1;
-  background:
-    linear-gradient(105deg, #f4faff52, transparent 80%),
-    url(/dawn.png) center center/cover;
+  background-image: var(--wallpaper-wash), var(--wallpaper);
+  background-position: center, var(--wallpaper-position);
+  background-size: cover;
 }
 .wrap {
   width: min(1150px, 92%);
@@ -96,12 +114,24 @@ svg {
 .brand svg {
   stroke-width: 2.3;
 }
+.brand-sticker {
+  flex: none;
+  width: 44px;
+  height: 44px;
+  margin-block: -6px;
+}
+@media (max-width: 460px) {
+  .brand-sticker {
+    width: 36px;
+    height: 36px;
+  }
+}
 nav,
 .glass,
 .round,
 .notice,
 footer {
-  background: linear-gradient(120deg, #ffffffe0, #f7fbffac);
+  background: var(--glass-fill);
   border: var(--edge);
   box-shadow:
     0 12px 36px #15385912,
@@ -146,6 +176,27 @@ nav button {
 .hero {
   padding: 70px 0 55px;
   text-shadow: 0 1px 16px #fffb;
+}
+:root[data-theme="christmas"] :is(.hero, .heading, .brand) {
+  color: #fff7e5;
+  text-shadow: 0 2px 12px #0b231bef;
+}
+:root[data-theme="christmas"] nav {
+  background: #fff8e8ec;
+}
+:root[data-theme="christmas"] .brand:hover {
+  background: #122d23a0;
+}
+:root[data-theme="christmas"] .primary:hover {
+  background: #365f49;
+}
+.christmas-star {
+  width: 0.52em;
+  height: 0.52em;
+  margin-inline-start: 0.2em;
+  vertical-align: 0.08em;
+  fill: #ffcd78;
+  color: #ffe7ad;
 }
 .date {
   text-transform: none;
@@ -355,6 +406,82 @@ aside .primary {
 .settings {
   max-width: 730px;
 }
+.appearance-settings {
+  margin-bottom: 18px;
+}
+.appearance-settings select {
+  max-width: 56%;
+  min-width: 0;
+  padding-inline: 10px;
+}
+.appearance-actions {
+  margin-bottom: 0;
+}
+.appearance-actions button.primary:hover {
+  background: var(--ink);
+}
+.appearance-settings [role="status"]:not(:empty) {
+  margin-top: 10px;
+}
+.appearance-preview {
+  position: relative;
+  overflow: hidden;
+  margin-top: 12px;
+  height: clamp(110px, 24vw, 180px);
+  background: var(--wallpaper) var(--wallpaper-position) / cover;
+  border-radius: 16px;
+  border: var(--edge);
+}
+.snowfall {
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+.snowfall-page {
+  position: fixed;
+  z-index: -1;
+  --fall-distance: calc(100vh + 20px);
+}
+.snowfall-preview {
+  position: absolute;
+  --fall-distance: 200px;
+}
+.snowfall span {
+  position: absolute;
+  top: -8px;
+  left: var(--flake-x);
+  width: var(--flake-size);
+  height: var(--flake-size);
+  opacity: var(--flake-alpha);
+  border-radius: 50%;
+  background: #fff9ed;
+  animation: snowfall var(--flake-duration) linear var(--flake-delay) infinite;
+}
+@keyframes snowfall {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  52% {
+    transform: translate3d(
+      var(--flake-drift),
+      calc(var(--fall-distance) * 0.52),
+      0
+    );
+  }
+  100% {
+    transform: translate3d(0, var(--fall-distance), 0);
+  }
+}
+@media (max-width: 830px) {
+  .snowfall-page span:nth-child(n + 25) {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .snowfall {
+    display: none;
+  }
+}
 .settings h2 {
   margin: 20px 0 10px;
 }
@@ -421,8 +548,9 @@ footer {
   .wrap {
     padding: 14px 0 110px;
   }
-  body:before {
-    background-position: 67% center;
+  :root {
+    --wallpaper-position: 67% center;
+    --wallpaper-wash: linear-gradient(180deg, #e0f3ff94, transparent 44%);
   }
   nav {
     position: fixed;
@@ -501,7 +629,11 @@ footer {
 }
 @media (max-width: 460px) {
   .hero {
-    background: radial-gradient(ellipse at left, #e7f5ffd6, transparent 85%);
+    background: radial-gradient(
+      ellipse at left,
+      var(--mobile-hero-wash, #e7f5ffd6),
+      transparent 85%
+    );
   }
   .row {
     gap: 5px;
@@ -536,10 +668,6 @@ footer {
   }
 }
 @media (max-width: 830px) {
-  body:before {
-    background-image:
-      linear-gradient(180deg, #e0f3ff94, transparent 44%), url(/dawn.png);
-  }
   .hero {
     padding-block: 42px;
   }
@@ -548,10 +676,11 @@ footer {
   }
 }
 @media (max-width: 830px) and (max-aspect-ratio: 3/4) {
-  body:before {
-    background-image:
-      linear-gradient(180deg, #e0f3ff94, transparent 44%),
-      url(/dawn-mobile.webp);
+  :root {
+    --wallpaper: var(--wallpaper-portrait);
+  }
+  :root[data-theme="christmas"] {
+    --wallpaper-position: center;
   }
 }
 @media (min-width: 831px) and (max-width: 940px) {

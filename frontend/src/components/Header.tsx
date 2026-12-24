@@ -26,16 +26,28 @@ export function Header({
   go,
   player: { music, toggleMusic, song },
   enabled,
+  christmas,
 }: {
   page: Page;
   go: Navigate;
   player: Player;
   enabled: boolean;
+  christmas: boolean;
 }) {
   return (
     <header>
       <button className="brand" onClick={() => go("home")}>
-        <Sunrise size={31} />
+        {christmas ? (
+          <img
+            className="brand-sticker"
+            src="/christmas-logo.webp"
+            width={44}
+            height={44}
+            alt=""
+          />
+        ) : (
+          <Sunrise size={31} />
+        )}
         Morning Glass
       </button>
       <nav>

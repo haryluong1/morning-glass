@@ -15,6 +15,8 @@ class Preferences(BaseModel):
     rate: Literal[0.8, 1, 1.25, 1.5] | None = None
     topics: list[Topic] | None = Field(None, min_length=1, max_length=7)
     followed: list[FighterId] | None = Field(None, max_length=16)
+    theme: Literal["default", "seasonal", "christmas"] | None = None
+    snow: bool | None = None
 
 
 class Story(BaseModel):

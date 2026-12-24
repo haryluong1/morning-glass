@@ -7,8 +7,10 @@ export function preferences({
   rate,
   home,
   followed,
+  theme,
+  snow,
 }: Settings) {
-  return { name, count, topics, rate, home, followed };
+  return { name, count, topics, rate, home, followed, theme, snow };
 }
 export function device({ alarm, enabled, model }: Settings) {
   return { alarm, enabled, model };
