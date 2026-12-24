@@ -23,6 +23,13 @@ try {
   await a.goto(base, { waitUntil: "domcontentloaded" });
   await click(a, "Lưu tin");
   await click(a, "Ghi nhận buổi tập");
+  await click(a, "Luyện tập");
+  await click(a, "Ghi buổi tập");
+  let exercise = a.getByRole("group", { name: "Bài 1", exact: true });
+  await exercise.getByLabel("Tên bài").fill("Bao cát buổi sáng");
+  await exercise.getByLabel("Số hiệp").fill("4");
+  await exercise.getByLabel("Thời gian mỗi hiệp").fill("3:00");
+  await click(a, "Lưu buổi tập");
   await click(a, "Nhạc");
   await click(a, "Yêu thích Sigh");
   const sessions = process.env.TEST_SESSIONS.split(",");
@@ -44,11 +51,35 @@ try {
     await p
       .getByText("1 tin đã lưu · 1 ngày tập · 1 bài yêu thích")
       .waitFor({ timeout: 5000 });
+    await click(p, "Luyện tập");
+    await p
+      .locator("summary")
+      .filter({ hasText: "Bao cát buổi sáng" })
+      .waitFor({ timeout: 5000 });
   }
+  await click(b, "Ghi buổi tập");
+  exercise = b.getByRole("group", { name: "Bài 1", exact: true });
+  await exercise.getByLabel("Loại bài").selectOption("cardio");
+  await exercise.getByLabel("Tên bài").fill("Cardio trên máy khác");
+  await exercise.getByLabel("Thời lượng (phút)").fill("12");
+  await click(b, "Lưu buổi tập");
+  await b.getByLabel("Số ngày tập mỗi tuần").selectOption("5");
+  await synced(b);
+  await click(a, "Tài khoản");
+  await click(a, "Đồng bộ ngay");
+  await a.getByText(/Đã đồng bộ lúc/).waitFor({ timeout: 5000 });
+  await click(a, "Luyện tập");
+  await a
+    .locator("summary")
+    .filter({ hasText: "Cardio trên máy khác" })
+    .waitFor({ timeout: 5000 });
+  assert.equal(await a.locator(".training-count strong").innerText(), "1/5");
+  await click(a, "Tài khoản");
   await a.getByLabel("Số tin mỗi sáng").fill("7");
   await a.getByLabel("Giờ nhận mỗi ngày").fill("07:42");
   await click(a, "Lưu cài đặt");
   await synced(a);
+  await click(b, "Tài khoản");
   await click(b, "Đồng bộ ngay");
   await b.waitForFunction(
     () => document.querySelector("[type=number]").value === "7",
@@ -80,6 +111,9 @@ try {
   await otherTab.getByText("Chế độ khách").waitFor({ timeout: 5000 });
   await click(a, "Tài khoản");
   await a.getByText("Chế độ khách").waitFor({ timeout: 5000 });
+  await click(a, "Luyện tập");
+  assert.equal(await a.locator("summary").count(), 1);
+  await a.locator("summary").filter({ hasText: "Bao cát buổi sáng" }).waitFor();
   await click(a, "Nhạc");
   await click(a, "Yêu thích");
   assert.equal(await a.locator(".track").count(), 1);

@@ -13,7 +13,31 @@ import {
 } from "../src/features/fighting/events.ts";
 import { localDate } from "../src/utils/date.ts";
 import { buildScript } from "../src/features/radio/script.ts";
+import {
+  activeTrainingDays,
+  parseRoundTime,
+  weekDays,
+} from "../src/features/training/workouts.ts";
 import { resolveTheme } from "../src/config/themes.ts";
+
+test("training goal counts Vietnam calendar days without duplicates", () => {
+  const today = localDate(new Date("2026-12-27T17:01:00Z")).slice(0, 10);
+  const week = weekDays(today);
+  assert.equal(week[0], "2026-12-28");
+  assert.equal(week[6], "2027-01-03");
+  const days = activeTrainingDays(
+    ["2026-12-27", today],
+    [{ day: today }, { day: today }, { day: "2026-12-29" }],
+    today,
+  );
+  assert.deepEqual(
+    week.filter((day) => days.has(day)),
+    [today],
+  );
+  assert.equal(parseRoundTime("3:30"), 210);
+  assert.equal(parseRoundTime("0:00"), null);
+  assert.equal(parseRoundTime("1:60"), null);
+});
 
 test("seasonal appearance switches on local December dates", () => {
   assert.equal(resolveTheme("seasonal", "2026-12-14"), "default");

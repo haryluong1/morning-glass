@@ -9,6 +9,7 @@ import {
 import { initial, type Settings } from "../../config/settings";
 import { readStored } from "../../hooks/useStored";
 import type { Story } from "../../types/feeds";
+import { activeTrainingDays, type Workout } from "../training/workouts";
 import {
   apply,
   changed,
@@ -31,6 +32,7 @@ function guestData(): Snapshot {
     settings: preferences(readStored("settings", initial)),
     saved: readStored<Story[]>("saved", []),
     training: readStored<string[]>("training", []),
+    workouts: readStored<Workout[]>("workouts", []),
     favorites: readStored<string[]>("favorites", []),
   };
 }
@@ -94,6 +96,7 @@ function useProfile({ user, enabled }: Identity) {
           settings: source.settings,
           saved: source.saved,
           training: diff([], source.training),
+          workouts: source.workouts,
           favorites: diff([], source.favorites),
         });
         dismiss();
@@ -109,12 +112,13 @@ function useProfile({ user, enabled }: Identity) {
       }
       revision.current = result.revision;
       const rest = pending(uid);
-      setData(rest.reduce((s, x) => apply(s, x.op), result));
+      setData(rest.reduce((s, x) => apply(s, x.op), { ...empty, ...result }));
       setReady(true);
       if (!localStorage.getItem(importKey)) {
         if (
           source.saved.length ||
           source.training.length ||
+          source.workouts.length ||
           source.favorites.length ||
           Object.keys(changed(initial, { ...initial, ...source.settings }))
             .length
@@ -200,6 +204,8 @@ function useProfile({ user, enabled }: Identity) {
         for (const key of ["saved", "favorites", "training"] as const)
           if (op[key] || (key === "saved" && op.removed))
             localStorage.setItem(key, JSON.stringify(value[key]));
+        if (op.workouts || op.removedWorkouts)
+          localStorage.setItem("workouts", JSON.stringify(value.workouts));
       }
       setData(value);
       return true;
@@ -239,6 +245,9 @@ function useProfile({ user, enabled }: Identity) {
       }),
     log: data.training,
     record: (days: string[]) => mutate({ training: diff(data.training, days) }),
+    workouts: data.workouts,
+    saveWorkout: (workout: Workout) => mutate({ workouts: [workout] }),
+    removeWorkout: (id: string) => mutate({ removedWorkouts: [id] }),
     favorites: data.favorites,
     like: (key: string) =>
       mutate({ favorites: { [key]: !data.favorites.includes(key) } }),
@@ -284,11 +293,11 @@ export function AccountProvider({ children }: { children: ReactNode }) {
     </div>
   );
 }
-function counts(saved: Story[], days: string[], songs: string[]) {
+function counts(saved: Story[], days: Set<string>, songs: string[]) {
   return (
     saved.length +
     " tin đã lưu · " +
-    days.length +
+    days.size +
     " ngày tập · " +
     songs.length +
     " bài yêu thích"
@@ -310,7 +319,16 @@ function ImportDialog() {
       }}
     >
       <h2>Nhập dữ liệu trên máy này?</h2>
-      <p>{counts(source.saved, source.training, source.favorites)}</p>
+      <p>
+        {counts(
+          source.saved,
+          activeTrainingDays(source.training, source.workouts),
+          source.favorites,
+        )}
+      </p>
+      {source.workouts.length > 0 && (
+        <p>{source.workouts.length} buổi tập có chi tiết</p>
+      )}
       <p>
         Thêm vào {user?.email}. Chỉ nhập cài đặt cá nhân nếu tài khoản mới. Dữ
         liệu khách vẫn còn trên máy.
@@ -341,6 +359,7 @@ export function AccountCard({ onContinue }: { onContinue?: () => void }) {
     busy,
     saved,
     log,
+    workouts,
     favorites,
     cfg,
     setCfg,
@@ -351,7 +370,7 @@ export function AccountCard({ onContinue }: { onContinue?: () => void }) {
       {user ? (
         <>
           <p>{user.email}</p>
-          <p>{counts(saved, log, favorites)}</p>
+          <p>{counts(saved, activeTrainingDays(log, workouts), favorites)}</p>
           <div className="chips">
             <button
               className="primary"

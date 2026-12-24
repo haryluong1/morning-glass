@@ -102,6 +102,23 @@ class Accounts:
                 "INSERT OR REPLACE INTO saved_articles VALUES(?,?,NULL,?)",
                 ((uid, url, revision) for url in op.removed),
             )
+        db.executemany(
+            "INSERT OR IGNORE INTO workout_logs VALUES(?,?,?)"
+            if importing
+            else """INSERT INTO workout_logs VALUES(?,?,?)
+            ON CONFLICT(user_id,workout_id) DO UPDATE SET workout=excluded.workout
+            WHERE workout_logs.workout IS NOT NULL""",
+            (
+                (uid, str(workout.id), workout.model_dump_json(exclude_none=True))
+                for workout in op.workouts
+            ),
+        )
+        if not importing:
+            db.executemany(
+                """INSERT INTO workout_logs VALUES(?,?,NULL)
+                ON CONFLICT(user_id,workout_id) DO UPDATE SET workout=NULL""",
+                ((uid, str(workout_id)) for workout_id in op.removedWorkouts),
+            )
         for table, items in (
             ("training_logs", op.training),
             ("favorite_tracks", op.favorites),
@@ -136,6 +153,12 @@ class Accounts:
             training=values(
                 "SELECT day FROM training_logs WHERE user_id=? AND active=1 ORDER BY day"
             ),
+            workouts=[
+                json.loads(item)
+                for item in values(
+                    "SELECT workout FROM workout_logs WHERE user_id=? AND workout IS NOT NULL ORDER BY rowid DESC"
+                )
+            ],
             favorites=values(
                 "SELECT track FROM favorite_tracks WHERE user_id=? AND active=1 ORDER BY track"
             ),

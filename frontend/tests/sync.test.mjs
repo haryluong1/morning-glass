@@ -41,6 +41,26 @@ test("Device preferences stay local", () => {
     count: 2,
   });
 });
+test("Workout edits apply per id and weekly goals sync", () => {
+  const day = "2026-12-24";
+  const a = { id: "a", day, notes: "first", exercises: [] };
+  const b = { id: "b", day, notes: "second", exercises: [] };
+  const saved = apply({ ...empty, workouts: [a] }, { workouts: [b] });
+  assert.deepEqual(
+    saved.workouts.map((item) => item.id),
+    ["b", "a"],
+  );
+  assert.deepEqual(
+    apply(saved, { workouts: [{ ...a, notes: "edited" }] }).workouts.map(
+      (item) => item.notes,
+    ),
+    ["second", "edited"],
+  );
+  assert.deepEqual(apply(saved, { removedWorkouts: ["a"] }).workouts, [b]);
+  assert.deepEqual(changed(initial, { ...initial, trainingGoalDays: 4 }), {
+    trainingGoalDays: 4,
+  });
+});
 test("Fighter follows are synced preferences", () => {
   const followed = ["ho-tuan-an"];
   assert.deepEqual(changed(initial, { ...initial, followed }), { followed });

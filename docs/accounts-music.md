@@ -40,7 +40,8 @@ Các đường dẫn dưới đây có tiền tố `/api/v1`. [Authlib](https://
 
 Đồng bộ và đăng xuất yêu cầu header X-Morning-User trùng id của phiên. Khi ghi, Origin phải khớp APP_BASE_URL. Migration [002](../backend/migrations/002_accounts_and_sync.sql) bổ sung các bảng tài khoản vào devices.db. Sao lưu riêng tư cả volume.
 
-- Hồ sơ khách gồm settings, saved, training và favorites. Lần đầu trên mỗi máy, người dùng có thể nhập hoặc bỏ qua. Nhập chỉ bổ sung mục chưa có và chỉ lấy cài đặt nếu tài khoản chưa có thay đổi. Đăng xuất trở về dữ liệu khách.
+- Hồ sơ khách gồm settings, saved, training, workouts và favorites. Lần đầu trên mỗi máy, người dùng có thể nhập hoặc bỏ qua. Nhập chỉ bổ sung mục chưa có và chỉ lấy cài đặt nếu tài khoản chưa có thay đổi. Đăng xuất trở về dữ liệu khách.
+- Mục tiêu luyện tập `trainingGoalDays` nằm trong settings. PATCH đồng bộ buổi tập theo UUID qua `workouts` và nhận danh sách UUID cần xóa qua `removedWorkouts`. Bản ghi đã xóa giữ dấu để lần nhập sau không khôi phục nhầm.
 - Đồng bộ tên hiển thị, số tin, giờ về, chủ đề, tốc độ đọc, tin theo URL, ngày tập giờ Việt Nam và mã bài yêu thích. Giờ báo, bật Push, mô hình Ollama và trạng thái nghe nhạc nằm trên máy.
 - Mỗi thay đổi được lưu tạm ở localStorage theo khóa mg:pending kèm id tài khoản và mã thao tác. Khi mất mạng ở tab đang mở, ứng dụng thử lại khi có mạng, khi mở lại tab, khi bấm Làm mới hoặc Đồng bộ ngay và mỗi 15 phút khi tab hiển thị. Đăng xuất giữ thao tác chưa gửi cho lần đăng nhập lại cùng tài khoản. Tránh xóa dữ liệu trình duyệt khi còn thay đổi chưa gửi.
 - Máy chủ xử lý từng trường và từng mục theo thứ tự nhận trong giao dịch SQLite. Thao tác gửi lại cùng UUID chỉ áp dụng một lần. Khi revision khác, phản hồi có merged=true. Bản ghi đã bỏ được đánh dấu để lần nhập sau không khôi phục nhầm.

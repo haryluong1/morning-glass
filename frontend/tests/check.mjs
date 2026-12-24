@@ -169,6 +169,58 @@ try {
     await click("Hôm nay");
     await click("Ghi nhận buổi tập");
     await click("Đã tập hôm nay");
+    await click("Ghi nhận buổi tập");
+    await click("Nhật ký");
+    await p.getByText("Đã đánh dấu", { exact: true }).waitFor();
+    await p.getByLabel("Số ngày tập mỗi tuần").selectOption("4");
+    await click("Ghi buổi tập");
+    const first = p.getByRole("group", { name: "Bài 1", exact: true });
+    await first.getByLabel("Tên bài").fill("Bao cát");
+    await first.getByLabel("Số hiệp").fill("4");
+    await first.getByLabel("Thời gian mỗi hiệp").fill("3:00");
+    await click("Thêm bài tập");
+    const second = p.getByRole("group", { name: "Bài 2", exact: true });
+    await second.getByLabel("Loại bài").selectOption("cardio");
+    await second.getByLabel("Tên bài").fill("Chạy");
+    await second.getByLabel("Thời lượng (phút)").fill("20");
+    await second.getByLabel("Quãng đường (km, tuỳ chọn)").fill("2.5");
+    await click("Thêm bài tập");
+    const third = p.getByRole("group", { name: "Bài 3", exact: true });
+    await third.getByLabel("Loại bài").selectOption("strength");
+    await third.getByLabel("Tên bài").fill("Squat");
+    await third.getByLabel("Số hiệp").fill("3");
+    await third.getByLabel("Số lần mỗi hiệp").fill("10");
+    await third.getByLabel("Mức tạ (kg, tuỳ chọn)").fill("20");
+    await fits();
+    await click("Lưu buổi tập");
+    await p.locator("summary").filter({ hasText: "Bao cát" }).click();
+    await p.getByText("Thể lực · 3 hiệp × 10 lần · 20 kg").waitFor();
+    await click("Sửa buổi tập");
+    await p.getByLabel("Ghi chú (tuỳ chọn)").fill("Đã sửa ghi chú");
+    await click("Lưu buổi tập");
+    await p.getByText("Đã sửa ghi chú").waitFor();
+
+    await click("Ghi buổi tập");
+    await first.getByLabel("Loại bài").selectOption("cardio");
+    await first.getByLabel("Tên bài").fill("Đi bộ");
+    await first.getByLabel("Thời lượng (phút)").fill("15");
+    await click("Lưu buổi tập");
+    assert.equal(await p.locator(".workout-entry").count(), 2);
+    assert.equal(await p.locator(".training-count strong").innerText(), "1/4");
+    await p.locator("summary").filter({ hasText: "Đi bộ" }).click();
+    await p
+      .locator(".workout-entry")
+      .filter({ hasText: "Đi bộ" })
+      .getByRole("button", { name: "Xóa buổi tập", exact: true })
+      .click();
+    await click("Xác nhận xóa");
+
+    await p.reload({ waitUntil: "domcontentloaded" });
+    await click("Luyện tập");
+    assert.equal(await p.locator(".workout-entry").count(), 1);
+    assert.equal(await p.locator(".training-count strong").innerText(), "1/4");
+    await p.locator("summary").filter({ hasText: "Bao cát" }).click();
+    await p.getByText("Đã sửa ghi chú").waitFor();
     await fits();
     await click("Nhạc");
     await fits();

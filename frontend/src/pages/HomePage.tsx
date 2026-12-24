@@ -117,7 +117,7 @@ export function HomePage({
           </section>
 
           <WordCard day={day} speak={player.speak} />
-          <TrainingCard day={day} />
+          <TrainingCard day={day} onOpen={() => go("training")} />
         </aside>
       </div>
     </>

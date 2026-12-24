@@ -1,5 +1,6 @@
 import { initial, type Settings } from "../../config/settings.ts";
 import type { Story } from "../../types/feeds";
+import type { Workout } from "../training/workouts";
 export function preferences({
   name,
   count,
@@ -7,6 +8,7 @@ export function preferences({
   rate,
   home,
   followed,
+  trainingGoalDays,
   theme,
   snow,
   snowIntensity,
@@ -19,6 +21,7 @@ export function preferences({
     rate,
     home,
     followed,
+    trainingGoalDays,
     theme,
     snow,
     snowIntensity,
@@ -34,6 +37,7 @@ export type Snapshot = {
   settings: Prefs;
   saved: Story[];
   training: string[];
+  workouts: Workout[];
   favorites: string[];
 };
 export const empty: Snapshot = {
@@ -41,6 +45,7 @@ export const empty: Snapshot = {
   settings: {},
   saved: [],
   training: [],
+  workouts: [],
   favorites: [],
 };
 export type Flags = Record<string, boolean>;
@@ -49,6 +54,8 @@ export type Edit = {
   saved?: Story[];
   removed?: string[];
   training?: Flags;
+  workouts?: Workout[];
+  removedWorkouts?: string[];
   favorites?: Flags;
 };
 export type Operation = Edit & { id: string };
@@ -76,6 +83,23 @@ function applyFlags(rows: string[], flags?: Flags) {
     else result.delete(key);
   return [...result];
 }
+function applyWorkouts(
+  rows: Workout[],
+  edited?: Workout[],
+  removed?: string[],
+) {
+  if (!edited && !removed) return rows;
+  const updates = new Map(edited?.map((workout) => [workout.id, workout]));
+  const deleted = new Set(removed);
+  const updated = rows.map((workout) => {
+    const replacement = updates.get(workout.id);
+    updates.delete(workout.id);
+    return replacement ?? workout;
+  });
+  return [...updates.values(), ...updated].filter(
+    (workout) => !deleted.has(workout.id),
+  );
+}
 export function apply(data: Snapshot, op: Edit): Snapshot {
   const added = op.saved ?? [];
   const replaced = new Set([...(op.removed ?? []), ...added.map((s) => s.url)]);
@@ -84,6 +108,7 @@ export function apply(data: Snapshot, op: Edit): Snapshot {
     settings: { ...data.settings, ...op.settings },
     saved: [...added, ...data.saved.filter((s) => !replaced.has(s.url))],
     training: applyFlags(data.training, op.training),
+    workouts: applyWorkouts(data.workouts, op.workouts, op.removedWorkouts),
     favorites: applyFlags(data.favorites, op.favorites),
   };
 }

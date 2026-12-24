@@ -1,7 +1,17 @@
-from datetime import date
+from datetime import date, datetime
 from typing import Annotated, Literal
 from uuid import UUID
-from pydantic import BaseModel, ConfigDict, Field, model_validator
+
+from pydantic import (
+    BaseModel,
+    ConfigDict,
+    Field,
+    StringConstraints,
+    field_validator,
+    model_validator,
+)
+
+from ..core.config import VN
 
 Topic = Literal["vn", "world", "tech", "fight", "sport", "fun", "gold"]
 FighterId = Annotated[str, Field(pattern=r"^[a-z0-9-]+$", max_length=64)]
@@ -19,6 +29,7 @@ class Preferences(BaseModel):
     snow: bool | None = None
     snowIntensity: Literal["light", "medium", "heavy"] | None = None
     snowSize: Literal["small", "medium", "large"] | None = None
+    trainingGoalDays: int | None = Field(None, ge=1, le=7)
 
 
 class Story(BaseModel):
@@ -31,6 +42,52 @@ class Story(BaseModel):
     topic: Topic
 
 
+class Exercise(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    name: Annotated[
+        str, StringConstraints(strip_whitespace=True, min_length=1, max_length=100)
+    ]
+
+
+class StrengthExercise(Exercise):
+    kind: Literal["strength"]
+    sets: int = Field(ge=1, le=99)
+    reps: int = Field(ge=1, le=999)
+    weightKg: float | None = Field(None, ge=0, le=1000)
+
+
+class MartialExercise(Exercise):
+    kind: Literal["martial"]
+    rounds: int = Field(ge=1, le=99)
+    roundSeconds: int = Field(ge=1, le=3600)
+
+
+class CardioExercise(Exercise):
+    kind: Literal["cardio"]
+    durationMinutes: int = Field(ge=1, le=1440)
+    distanceKm: float | None = Field(None, ge=0.01, le=1000)
+
+
+class Workout(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    id: UUID
+    day: date = Field(ge=date(1900, 1, 1))
+    notes: str = Field(default="", max_length=1000)
+    exercises: list[
+        Annotated[
+            StrengthExercise | MartialExercise | CardioExercise,
+            Field(discriminator="kind"),
+        ]
+    ] = Field(min_length=1, max_length=30)
+
+    @field_validator("day")
+    @classmethod
+    def day_not_in_future(cls, day: date) -> date:
+        if day > datetime.now(VN).date():
+            raise ValueError("Workout date is in the future")
+        return day
+
+
 class Operation(BaseModel):
     model_config = ConfigDict(extra="forbid")
     id: UUID
@@ -38,6 +95,8 @@ class Operation(BaseModel):
     saved: list[Story] = Field(default_factory=list, max_length=1000)
     removed: list[str] = Field(default_factory=list, max_length=1000)
     training: dict[date, bool] = Field(default_factory=dict, max_length=10000)
+    workouts: list[Workout] = Field(default_factory=list, max_length=5000)
+    removedWorkouts: list[UUID] = Field(default_factory=list, max_length=5000)
     favorites: dict[str, bool] = Field(default_factory=dict, max_length=100)
 
     @model_validator(mode="after")

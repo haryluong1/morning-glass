@@ -101,7 +101,8 @@ Bảng dưới mô tả hồ sơ khách. Các khóa âm thanh và đồng bộ �
 | --- | --- | --- |
 | `settings` | `name`, `model`, `count`, `alarm`, `home`, `topics`, `followed`, `enabled`, `rate` | Khởi tạo từ `initial`, cập nhật khi lưu cài đặt |
 | `saved` | Mảng `Story` đã gắn `topic` | Thêm hoặc bỏ theo URL |
-| `training` | Mảng ngày dạng `YYYY-MM-DD` | Đánh dấu hoặc bỏ đánh dấu ngày hiện tại |
+| `training` | Mảng ngày dạng `YYYY-MM-DD` | Ghi nhận nhanh ngày tập |
+| `workouts` | Mảng buổi tập có `id`, `day`, `exercises` và `notes` | Ghi, sửa hoặc xóa buổi tập chi tiết ở chế độ khách |
 
 Dữ liệu tách theo giao thức, host và cổng. Ví dụ `localhost` và `127.0.0.1` là hai nơi lưu khác nhau. Đăng ký Push do trình duyệt quản lý riêng qua `PushManager`. Cờ `settings.enabled` không chứng minh quyền thông báo vẫn còn hiệu lực.
 
@@ -109,7 +110,7 @@ Dữ liệu tách theo giao thức, host và cổng. Ví dụ `localhost` và `1
 
 - `.data/<key>.json` là cache có thể tạo lại khi có mạng.
 - `.data/push.pem` là khóa riêng của ứng dụng. Giữ ổn định qua các lần triển khai. Việc thay khóa có thể đòi hỏi đăng ký lại.
-- `.data/devices.db` chứa bảng SQLite `devices`. Một dòng tương ứng một endpoint. Migration 002 bổ sung tài khoản, phiên và dữ liệu đồng bộ.
+- `.data/devices.db` chứa đăng ký thiết bị và dữ liệu đồng bộ. Migration 002 bổ sung tài khoản, phiên và ngày tập đánh dấu nhanh. Migration 003 bổ sung buổi tập chi tiết theo tài khoản.
 
 ```sql
 CREATE TABLE IF NOT EXISTS devices(

@@ -9,12 +9,14 @@ import {
   Bell,
   CircleUserRound,
   Headphones,
+  Dumbbell,
 } from "lucide-react";
 import type { Player } from "../features/radio/useRadio";
 export const navigation = {
   home: { label: "Hôm nay", icon: House },
   news: { label: "Tin tức", icon: Newspaper },
   fighting: { label: "Võ thuật", icon: Trophy },
+  training: { label: "Luyện tập", icon: Dumbbell },
   music: { label: "Nhạc", icon: Headphones },
   saved: { label: "Đã lưu", icon: Bookmark },
   settings: { label: "Cài đặt", icon: Settings2 },
@@ -58,9 +60,20 @@ export function Header({
               key={i}
               onClick={() => go(i)}
               className={page === i ? "active" : ""}
+              aria-label={p}
+              aria-current={page === i ? "page" : undefined}
             >
               <Icon size={17} />
-              {p}
+              {i === "training" ? (
+                <>
+                  <span className="training-nav-full">{p}</span>
+                  <span className="training-nav-short" aria-hidden="true">
+                    Tập
+                  </span>
+                </>
+              ) : (
+                p
+              )}
             </button>
           );
         })}

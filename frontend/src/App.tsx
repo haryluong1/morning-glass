@@ -10,6 +10,7 @@ import { useDashboard } from "./hooks/useDashboard";
 import { HomePage } from "./pages/HomePage";
 import { NewsPage } from "./pages/NewsPage";
 import { FightingPage } from "./pages/FightingPage";
+import { TrainingPage } from "./pages/TrainingPage";
 import { SavedPage } from "./pages/SavedPage";
 import { SettingsPage } from "./pages/SettingsPage";
 import { AppearanceSettings } from "./features/settings/AppearanceSettings";
@@ -128,6 +129,7 @@ export function App() {
         />
       )}
       {page === "music" && <MusicPage p={player} />}
+      {page === "training" && <TrainingPage today={data.day} />}
       {page === "saved" && <SavedPage library={library} />}
       {page === "settings" && (
         <>

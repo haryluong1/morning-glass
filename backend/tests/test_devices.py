@@ -35,7 +35,7 @@ def test_migrate_legacy_database(tmp_path):
     migrate(path)
     migrate(path)
     with connect(path) as db:
-        assert db.execute("PRAGMA user_version").fetchone() == (2,)
+        assert db.execute("PRAGMA user_version").fetchone() == (3,)
         assert db.execute("SELECT * FROM devices").fetchone() == ("old", "{}", "06:00", "2026-12-21")
     devices = DeviceRepository(path)
     assert devices.due(MORNING)[0].endpoint == "old"

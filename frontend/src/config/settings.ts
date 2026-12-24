@@ -8,6 +8,7 @@ export const initial = {
   home: 19,
   topics,
   followed: [] as string[],
+  trainingGoalDays: 3,
   ...defaultAppearance,
   enabled: false,
   rate: 1,
