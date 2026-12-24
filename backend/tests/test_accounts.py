@@ -50,7 +50,13 @@ def test_account(tmp_path, monkeypatch):
 
         op = {
             "id": str(uuid4()),
-            "settings": {"count": 4, "theme": "seasonal", "snow": True},
+            "settings": {
+                "count": 4,
+                "theme": "seasonal",
+                "snow": True,
+                "snowIntensity": "heavy",
+                "snowSize": "large",
+            },
             "favorites": {"sigh": True},
             "training": {"2026-12-20": True},
             "saved": [
@@ -70,6 +76,7 @@ def test_account(tmp_path, monkeypatch):
         headers["Origin"] = BASE
         assert patch({**op, "settings": {"alarm": "06:00"}}).status_code == 422
         assert patch({**op, "settings": {"theme": "unknown"}}).status_code == 422
+        assert patch({**op, "settings": {"snowSize": "enormous"}}).status_code == 422
         assert patch(op).json()["revision"] == 1
         assert patch(op).json()["revision"] == 1
         result = patch(
@@ -85,6 +92,8 @@ def test_account(tmp_path, monkeypatch):
             "count": 4,
             "theme": "seasonal",
             "snow": True,
+            "snowIntensity": "heavy",
+            "snowSize": "large",
         }
         result = c.post(
             "/api/v1/sync/import",

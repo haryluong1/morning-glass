@@ -23,9 +23,10 @@
   --ink: #234938;
   --muted: #41594d;
   --edge: 1px solid #fff0d9be;
-  --wallpaper-wide: url(/christmas.webp);
-  --wallpaper-portrait: url(/christmas-mobile.webp);
-  --wallpaper-wash: linear-gradient(135deg, #10261cb0, #16282020 62%);
+  /* Winter Wonderland in Historic Town Square by Gundula Vogel, Pexels #35066508. */
+  --wallpaper-wide: url(/christmas-square.webp);
+  --wallpaper-portrait: url(/christmas-square-mobile.webp);
+  --wallpaper-wash: linear-gradient(125deg, #15202cbd, #18253420 65%);
   --glass-fill: linear-gradient(125deg, #fff9eaf7, #eff4e5e8);
   --mobile-hero-wash: #12261b78;
 }
@@ -448,13 +449,14 @@ aside .primary {
 }
 .snowfall span {
   position: absolute;
-  top: -8px;
+  top: calc(0px - var(--flake-size));
   left: var(--flake-x);
   width: var(--flake-size);
   height: var(--flake-size);
   opacity: var(--flake-alpha);
   border-radius: 50%;
   background: #fff9ed;
+  box-shadow: 0 0 2px #16243466;
   animation: snowfall var(--flake-duration) linear var(--flake-delay) infinite;
 }
 @keyframes snowfall {
@@ -473,7 +475,9 @@ aside .primary {
   }
 }
 @media (max-width: 830px) {
-  .snowfall-page span:nth-child(n + 25) {
+  .snowfall-page[data-intensity="light"] span:nth-child(n + 25),
+  .snowfall-page[data-intensity="medium"] span:nth-child(n + 35),
+  .snowfall-page[data-intensity="heavy"] span:nth-child(n + 49) {
     display: none;
   }
 }
@@ -681,6 +685,7 @@ footer {
   }
   :root[data-theme="christmas"] {
     --wallpaper-position: center;
+    --wallpaper-wash: linear-gradient(180deg, #15202cbd, #18253420 52%);
   }
 }
 @media (min-width: 831px) and (max-width: 940px) {

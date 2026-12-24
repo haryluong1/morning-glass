@@ -110,6 +110,21 @@ try {
     );
     const snowPreview = p.locator(".snowfall-preview");
     await snowPreview.waitFor();
+    const smallSize = await snowPreview
+      .locator("span")
+      .first()
+      .evaluate((flake) => flake.getBoundingClientRect().width);
+    assert.equal(await snowPreview.locator("span").count(), 18);
+    await p.getByLabel("Cường độ tuyết").selectOption("heavy");
+    await p.getByLabel("Kích thước hạt tuyết").selectOption("large");
+    assert.equal(await snowPreview.locator("span").count(), 40);
+    assert.ok(
+      (await snowPreview
+        .locator("span")
+        .first()
+        .evaluate((flake) => flake.getBoundingClientRect().width)) >=
+        smallSize * 2,
+    );
     await p.emulateMedia({ reducedMotion: "reduce" });
     await snowPreview.waitFor({ state: "hidden" });
     await p.emulateMedia({ reducedMotion: "no-preference" });
@@ -126,7 +141,14 @@ try {
     await p.reload({ waitUntil: "domcontentloaded" });
     await greeting.waitFor({ timeout: 5000 });
     await sticker.waitFor();
-    await p.locator(".snowfall-page").waitFor();
+    await p.locator('.snowfall-page[data-intensity="heavy"]').waitFor();
+    await p
+      .locator(".snowfall-page span")
+      .first()
+      .evaluate((flake) => {
+        if (flake.getBoundingClientRect().width <= 4)
+          throw Error("Large snow was not restored");
+      });
     assert.equal(
       await p.locator("html").getAttribute("data-theme"),
       "christmas",

@@ -9,8 +9,21 @@ export function preferences({
   followed,
   theme,
   snow,
+  snowIntensity,
+  snowSize,
 }: Settings) {
-  return { name, count, topics, rate, home, followed, theme, snow };
+  return {
+    name,
+    count,
+    topics,
+    rate,
+    home,
+    followed,
+    theme,
+    snow,
+    snowIntensity,
+    snowSize,
+  };
 }
 export function device({ alarm, enabled, model }: Settings) {
   return { alarm, enabled, model };

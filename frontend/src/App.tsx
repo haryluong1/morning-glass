@@ -31,8 +31,9 @@ export function App() {
   const { feeds, busy, staleNames, refresh } = useFeeds();
   const now = useClock();
   const data = useDashboard(feeds, cfg, now);
-  const theme = resolveTheme(preview?.theme ?? cfg.theme, data.day);
-  const snow = theme === "christmas" && (preview?.snow ?? cfg.snow);
+  const appearance = preview ?? cfg;
+  const theme = resolveTheme(appearance.theme, data.day);
+  const snow = theme === "christmas" && appearance.snow;
   const player = useRadio(cfg, msg);
   const library = { saved, save, busy };
   useLayoutEffect(() => {
@@ -56,7 +57,12 @@ export function App() {
   }, msg);
   return (
     <div className="wrap">
-      {snow && !preview && <Snowfall />}
+      {snow && !preview && (
+        <Snowfall
+          intensity={appearance.snowIntensity}
+          size={appearance.snowSize}
+        />
+      )}
       <Header
         page={page}
         go={go}
@@ -127,7 +133,12 @@ export function App() {
         <>
           <AccountCard onContinue={() => go("home")} />
           <AppearanceSettings
-            appearance={{ theme: cfg.theme, snow: cfg.snow }}
+            appearance={{
+              theme: cfg.theme,
+              snow: cfg.snow,
+              snowIntensity: cfg.snowIntensity,
+              snowSize: cfg.snowSize,
+            }}
             previewing={preview !== null}
             previewSnow={snow}
             onPreview={setPreview}

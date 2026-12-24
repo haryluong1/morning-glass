@@ -1,8 +1,12 @@
 import { useState } from "react";
 import { Eye, EyeOff, Palette } from "lucide-react";
 import {
+  snowIntensityLabels,
+  snowSizeLabels,
   themeLabels,
   type Appearance,
+  type SnowIntensity,
+  type SnowSize,
   type ThemeChoice,
 } from "../../config/themes";
 import { Snowfall } from "./Snowfall";
@@ -75,9 +79,49 @@ export function AppearanceSettings({
           />
         </label>
       )}
+      {choice.theme !== "default" && choice.snow && (
+        <>
+          <label>
+            Cường độ tuyết
+            <select
+              value={choice.snowIntensity}
+              onChange={(event) =>
+                update({ snowIntensity: event.target.value as SnowIntensity })
+              }
+            >
+              {Object.entries(snowIntensityLabels).map(([value, label]) => (
+                <option value={value} key={value}>
+                  {label}
+                </option>
+              ))}
+            </select>
+          </label>
+          <label>
+            Kích thước hạt tuyết
+            <select
+              value={choice.snowSize}
+              onChange={(event) =>
+                update({ snowSize: event.target.value as SnowSize })
+              }
+            >
+              {Object.entries(snowSizeLabels).map(([value, label]) => (
+                <option value={value} key={value}>
+                  {label}
+                </option>
+              ))}
+            </select>
+          </label>
+        </>
+      )}
       {previewing && (
         <div className="appearance-preview" aria-hidden="true">
-          {previewSnow && <Snowfall preview />}
+          {previewSnow && (
+            <Snowfall
+              preview
+              intensity={choice.snowIntensity}
+              size={choice.snowSize}
+            />
+          )}
         </div>
       )}
       <div className="chips appearance-actions">

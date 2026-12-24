@@ -17,6 +17,8 @@ class Preferences(BaseModel):
     followed: list[FighterId] | None = Field(None, max_length=16)
     theme: Literal["default", "seasonal", "christmas"] | None = None
     snow: bool | None = None
+    snowIntensity: Literal["light", "medium", "heavy"] | None = None
+    snowSize: Literal["small", "medium", "large"] | None = None
 
 
 class Story(BaseModel):
